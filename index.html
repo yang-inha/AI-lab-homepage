@@ -1095,6 +1095,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .shorts-series h3 { color: var(--navy); font-size: 1.05rem; margin-bottom: 0.9rem; }
     .shorts-frame { position: relative; width: 100%; max-width: 820px; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--gray-100); }
     .shorts-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .shorts-done { margin-top: 1rem; }
+    .shorts-done summary { cursor: pointer; font-weight: 700; color: var(--cyan); margin-bottom: 1.2rem; }
     @media (max-width: 768px) {
       .lit-axes { grid-template-columns: 1fr; }
       .lit-arrow { transform: rotate(90deg); }
@@ -2352,6 +2354,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <option value="video">쇼츠·영상 (개별 등록)</option>
  <option value="book">출판물</option>
  <option value="lecture">강의 기록</option>
+ <option value="series">쇼츠 시리즈 (재생목록)</option>
  </select>
  </div>
  <div>
@@ -2376,6 +2379,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <input type="text" id="mImage" placeholder="예: PI01.png 또는 https://이미지주소" />
  <div class="field-help">index.html과 같은 폴더에 올린 이미지라면 파일명만 적어도 됩니다.</div>
  </div>
+ <div class="field-help" style="margin-bottom:0.8rem;">쇼츠 시리즈 등록: 제목 = 시리즈명 / 출처 = '진행 중' 또는 '완결' / 원문 링크 = 유튜브 재생목록 주소. 사진은 비워 두세요.</div>
  <div class="archive-form-actions">
  <button class="af-add-btn" id="mediaSubmitBtn" onclick="addMedia()">등록하기</button>
  <button class="af-cancel-btn" id="mediaCancelBtn" onclick="cancelMediaEdit()">수정 취소</button>
@@ -2861,22 +2865,38 @@ function getMediaThumb(it) {
     renderShortsSeries();
   }
 
-  /* ── 쇼츠 시리즈: 유튜브 재생목록을 그대로 보여줍니다 ──
-     재생목록에 영상을 추가하면 홈페이지에도 자동으로 나타납니다.
-     playlistId 는 유튜브 재생목록 주소의 list= 뒤 값입니다. (예: PLxxxxxxxx) */
-  const SHORTS_SERIES = [
-    { name: 'AI 한걸음 더', playlistId: '' },
-    { name: '정답 말고 질문', playlistId: '' }
-  ];
+  /* ── 쇼츠 시리즈 ──
+     · 최신 쇼츠: 채널 전체 업로드를 자동으로 보여줍니다 (설정 필요 없음)
+     · 시리즈: 관리자 패널 > 미디어룸에서 분류 '쇼츠 시리즈(재생목록)'로 등록
+       제목 = 시리즈명, 출처 = '진행 중' 또는 '완결', 원문 링크 = 유튜브 재생목록 주소
+       → 유튜브에서 재생목록에 영상을 넣으면 홈페이지에도 자동으로 나타납니다 */
+  const YT_CHANNEL_ID = 'UCfJOSZviO113AfbCmsy96xg';
+  function playlistIdFrom(v) {
+    v = String(v || '').trim();
+    const m = v.match(/[?&]list=([A-Za-z0-9_-]+)/);
+    if (m) return m[1];
+    return /^[A-Za-z0-9_-]{10,}$/.test(v) ? v : '';
+  }
+  function ytFrame(listId, title) {
+    return `<div class="shorts-frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(listId)}" title="${escapeHtml(title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+  }
   function renderShortsSeries() {
     const el = document.getElementById('shorts-series-list');
     if (!el) return;
-    el.innerHTML = SHORTS_SERIES.map(s => {
-      const body = s.playlistId
-        ? `<div class="shorts-frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(s.playlistId)}" title="${escapeHtml(s.name)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
-        : `<div class="media-empty">재생목록 연결을 준비하고 있습니다.</div>`;
-      return `<div class="shorts-series"><h3>${escapeHtml(s.name)}</h3>${body}</div>`;
-    }).join('');
+    let html = '';
+    if (YT_CHANNEL_ID) {
+      html += `<div class="shorts-series"><h3>최신 쇼츠</h3>${ytFrame('UU' + YT_CHANNEL_ID.slice(2), '최신 쇼츠')}</div>`;
+    }
+    const series = (typeof mediaItems !== 'undefined' ? mediaItems : []).filter(m => m.category === 'series' && playlistIdFrom(m.link));
+    const isDone = m => /완결|종료/.test(m.source || '');
+    const card = m => `<div class="shorts-series"><h3>${escapeHtml(m.title || '')}${isDone(m) ? ' <span class="stag">완결</span>' : ''}</h3>${ytFrame(playlistIdFrom(m.link), m.title || '')}</div>`;
+    const ongoing = series.filter(m => !isDone(m));
+    const done = series.filter(isDone);
+    html += ongoing.map(card).join('');
+    if (done.length) {
+      html += `<details class="shorts-done"><summary>완결된 시리즈 ${done.length}개 보기</summary>${done.map(card).join('')}</details>`;
+    }
+    el.innerHTML = html;
   }
 
   function resetMediaForm() {
