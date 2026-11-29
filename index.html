@@ -1060,6 +1060,40 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     @media (max-width: 1100px) and (min-width: 769px) { .nav-sns { display: none; } }
     @media (max-width: 768px) { .nav-sns { padding-left: 0; border-left: 0; } }
 
+    /* ── 2026-11 개편: 첫 화면을 줄여 최신 소식이 첫 화면에 걸치도록 ── */
+    #home { min-height: auto; padding: 118px 0 3rem; }
+    #home .hero-content { padding: 1.5rem 2rem 0; }
+    #home .hero-badge { margin-bottom: 1rem; }
+    #home .hero-title { font-size: clamp(1.6rem, 3.6vw, 2.5rem); margin-bottom: 0.6rem; }
+    #home .hero-subtitle { margin-bottom: 1rem; }
+    #home .hero-desc { margin-bottom: 1.2rem; }
+    #home .hero-flow { margin-bottom: 1.5rem; }
+    #home .hero-stats { margin-bottom: 1.8rem; gap: 1rem; }
+    #home .stat-item { padding: 0.7rem 1.3rem; }
+    #home .stat-num { font-size: 1.5rem; }
+    #home .scroll-hint { display: none; }
+    #home { padding-bottom: 2rem; }
+    #home-latest { padding-top: 1.6rem; padding-bottom: 4rem; }
+    #home-latest .sec-hd { margin-bottom: 1.2rem !important; }
+    #home-latest .sec-title { font-size: 1.3rem; margin-bottom: 0.3rem; }
+    #home-latest .sec-tag { margin-bottom: 0.3rem; }
+    #home-latest .divider { display: none; }
+    /* 메뉴 아래 한 줄 속보 띠 */
+    .home-ticker { position: absolute; top: 70px; left: 0; right: 0; z-index: 2; background: rgba(0,139,139,0.22); border-bottom: 1px solid rgba(0,181,181,0.35); }
+    .home-ticker-inner { max-width: 1200px; margin: 0 auto; padding: 0.55rem 2rem; display: flex; align-items: center; gap: 1.2rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+    .home-ticker-inner::-webkit-scrollbar { display: none; }
+    .ticker-label { flex-shrink: 0; background: var(--cyan); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 10px; }
+    .ticker-item { color: rgba(255,255,255,0.9); font-size: 0.82rem; cursor: pointer; flex-shrink: 0; }
+    .ticker-item:hover { color: #fff; text-decoration: underline; }
+    .ticker-item b { color: var(--cyan-light); font-weight: 700; margin-right: 0.35rem; }
+    .ticker-item .t-date { color: rgba(255,255,255,0.5); margin-left: 0.35rem; font-size: 0.76rem; }
+    .ticker-sep { color: rgba(255,255,255,0.3); flex-shrink: 0; }
+    @media (max-width: 768px) {
+      #home { min-height: auto; padding-top: 104px; }
+      .home-ticker { top: 60px; }
+      .home-ticker-inner { padding: 0.5rem 1rem; }
+    }
+
     /* ── 2026-11 개편: 홈 최신 소식 ── */
     #home-latest { background: var(--gray-50); }
     .latest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
@@ -1147,6 +1181,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- SPA: 홈 -->
 <div id="page-home" class="spa-page active">
 <section id="home">
+ <div class="home-ticker" id="home-ticker" style="display:none;"><div class="home-ticker-inner" id="home-ticker-inner"></div></div>
  <div class="hero-bg-grid"></div>
  <div class="hero-glow"></div>
  <div class="hero-content">
@@ -3674,6 +3709,14 @@ function getMediaThumb(it) {
     const media = (typeof mediaItems !== 'undefined') ? mediaItems.filter(m => m.category === 'column' || m.category === 'news') : [];
     if (media.length) cards.push({ kind: '미디어룸', title: media[0].title, desc: media[0].source, date: media[0].date, go: "showPage('media')" });
     if (!cards.length) { document.getElementById('home-latest').style.display = 'none'; return; }
+    // 메뉴 아래 한 줄 속보 띠
+    const tk = document.getElementById('home-ticker'), tki = document.getElementById('home-ticker-inner');
+    if (tk && tki) {
+      tki.innerHTML = '<span class="ticker-label">NEW</span>' + cards.map(c =>
+        `<span class="ticker-item" onclick="${c.go}"><b>${escapeHtml(c.kind)}</b>${escapeHtml(cut(c.title, 40))}${c.date ? `<span class="t-date">${escapeHtml(c.date)}</span>` : ''}</span>`
+      ).join('<span class="ticker-sep">|</span>');
+      tk.style.display = '';
+    }
     el.innerHTML = cards.map(c => `
       <div class="latest-card" onclick="${c.go}">
         <div class="lc-kind">${escapeHtml(c.kind)}</div>
