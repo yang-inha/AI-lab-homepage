@@ -1050,6 +1050,55 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .member-type-grid { grid-template-columns: repeat(2, 1fr); }
       .phases { grid-template-columns: repeat(2, 1fr); }
     }
+
+    /* ── 2026-11 개편: 상단 SNS ── */
+    .nav-right { display: flex; align-items: center; gap: 0.8rem; }
+    .nav-sns { display: flex; align-items: center; gap: 0.35rem; padding-left: 0.6rem; border-left: 1px solid rgba(255,255,255,0.18); }
+    .nav-sns a { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.08); transition: all 0.2s; padding: 0; }
+    .nav-sns a:hover { color: #fff; background: var(--cyan); }
+    .nav-sns svg { width: 15px; height: 15px; fill: currentColor; }
+    @media (max-width: 1100px) and (min-width: 769px) { .nav-sns { display: none; } }
+    @media (max-width: 768px) { .nav-sns { padding-left: 0; border-left: 0; } }
+
+    /* ── 2026-11 개편: 홈 최신 소식 ── */
+    #home-latest { background: var(--gray-50); }
+    .latest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+    .latest-card { background: #fff; border: 1px solid var(--gray-200); border-radius: 16px; padding: 1.5rem; cursor: pointer; transition: all 0.25s; display: flex; flex-direction: column; }
+    .latest-card:hover { box-shadow: 0 6px 24px rgba(0,51,102,0.09); transform: translateY(-2px); }
+    .latest-card .lc-kind { font-size: 0.72rem; font-weight: 700; color: var(--cyan); letter-spacing: 0.08em; margin-bottom: 0.6rem; }
+    .latest-card h3 { font-family: 'Noto Sans KR', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--navy); line-height: 1.5; margin-bottom: 0.6rem; }
+    .latest-card p { font-size: 0.8rem; color: var(--gray-600); line-height: 1.6; flex: 1; }
+    .latest-card .lc-date { font-size: 0.74rem; color: var(--gray-600); margin-top: 0.8rem; }
+    @media (max-width: 768px) { .latest-grid { grid-template-columns: 1fr; } }
+
+    /* ── 2026-11 개편: 교육·리터러시 / 도구 ── */
+    #lit-intro, #lit-course, #lit-record, #tools, #media-shorts { background: #fff; }
+    .lit-axes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 3rem; }
+    .lit-axis { border: 1px solid var(--gray-200); border-radius: 18px; padding: 1.8rem 1.5rem; text-align: center; background: var(--gray-50); }
+    .lit-axis .ax-word { font-family: 'Noto Serif KR', serif; font-size: 1.6rem; font-weight: 800; color: var(--navy); margin-bottom: 0.6rem; }
+    .lit-axis p { font-size: 0.86rem; color: var(--gray-600); line-height: 1.7; }
+    .lit-flow { display: flex; align-items: stretch; justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin: 0 auto 2.5rem; max-width: 900px; }
+    .lit-step { flex: 1 1 200px; border: 2px solid var(--cyan); border-radius: 14px; padding: 1.2rem; text-align: center; background: #fff; }
+    .lit-step b { display: block; color: var(--navy); font-size: 0.98rem; margin-bottom: 0.35rem; }
+    .lit-step span { font-size: 0.8rem; color: var(--gray-600); }
+    .lit-arrow { align-self: center; color: var(--cyan); font-size: 1.3rem; font-weight: 700; }
+    .lit-cta { text-align: center; margin-top: 1rem; }
+    .lit-cta p { font-size: 0.85rem; color: var(--gray-600); margin-top: 0.8rem; }
+    .course-card { max-width: 820px; margin: 0 auto; border: 1px solid var(--gray-200); border-radius: 18px; padding: 2rem; position: relative; overflow: hidden; }
+    .course-card::after { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(to bottom, var(--navy), var(--cyan)); }
+    .course-card h3 { color: var(--navy); font-size: 1.15rem; margin-bottom: 0.8rem; }
+    .course-card p { font-size: 0.9rem; color: var(--gray-600); line-height: 1.75; margin-bottom: 1rem; }
+    .course-note { text-align: center; font-size: 0.82rem; color: var(--gray-600); margin-top: 1.5rem; }
+    .tool-card .tool-link { display: inline-block; margin-top: 1rem; font-size: 0.82rem; font-weight: 700; color: var(--cyan); cursor: pointer; }
+    .tool-card p { font-size: 0.84rem; color: var(--gray-600); line-height: 1.65; margin-bottom: 0.9rem; }
+    .shorts-series { margin-bottom: 2.5rem; }
+    .shorts-series h3 { color: var(--navy); font-size: 1.05rem; margin-bottom: 0.9rem; }
+    .shorts-frame { position: relative; width: 100%; max-width: 820px; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--gray-100); }
+    .shorts-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 768px) {
+      .lit-axes { grid-template-columns: 1fr; }
+      .lit-arrow { transform: rotate(90deg); }
+    }
  </style>
 </head>
 <body>
@@ -1065,6 +1114,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
    <img src="logo.png" alt="사단법인 AI융합연구소" style="height:50px;">
   </a>
  </div>
+ <div class="nav-right">
  <nav>
  <button class="hamburger" onclick="toggleMobileMenu()" aria-label="메뉴">
   <span></span><span></span><span></span>
@@ -1072,13 +1122,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <ul>
  <li><a onclick="showPage('home')" class="active">홈</a></li>
  <li><a onclick="showPage('intro')">연구소 소개</a></li>
- <li><a onclick="showPage('research')">연구 서비스</a></li>
+ <li><a onclick="showPage('research')">사업분야</a></li>
+ <li><a onclick="showPage('edu')">교육·리터러시</a></li>
  <li><a onclick="showPage('archive')">자료실</a></li>
  <li><a onclick="showPage('newsletter')">주간브리핑</a></li>
  <li><a onclick="showPage('media')">미디어룸</a></li>
  <li><a onclick="showPage('join')" class="nav-cta">문의·신청</a></li>
  </ul>
  </nav>
+ <div class="nav-sns">
+  <a href="https://www.youtube.com/@jejuailab" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+  <a href="https://www.instagram.com/jejuailab/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+  <!-- 페이스북 '페이지' 개설 후 아래 주석을 풀고 주소를 넣으면 됩니다
+  <a href="https://www.facebook.com/페이지주소" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a>
+  -->
+ </div>
+ </div>
  </div>
 </header>
 
@@ -1099,7 +1158,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <span class="flow-step">적용</span>
  </div>
  <div class="hero-stats">
- <div class="stat-item"><div class="stat-num">5인</div><div class="stat-lbl">박사급 전문가 (100%)</div></div>
+ <div class="stat-item"><div class="stat-num">5인</div><div class="stat-lbl">박사급 전문가</div></div>
  <div class="stat-item"><div class="stat-num">140+</div><div class="stat-lbl">기관 컨설팅 실적</div></div>
  <div class="stat-item"><div class="stat-num">20년+</div><div class="stat-lbl">평균 실무 경력</div></div>
  </div>
@@ -1109,6 +1168,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  </div>
  </div>
  <div class="scroll-hint">▼ 스크롤</div>
+</section>
+<!-- 최신 소식: 업데이트형 메뉴(주간브리핑·자료실·미디어룸)의 최신 글을 자동으로 보여줍니다 -->
+<section id="home-latest">
+ <div class="inner">
+ <div class="sec-hd" style="margin-bottom:2.2rem;">
+ <div class="sec-tag">Latest</div>
+ <h2 class="sec-title">최신 소식</h2>
+ <div class="divider"></div>
+ </div>
+ <div class="latest-grid" id="home-latest-grid"></div>
+ </div>
 </section>
 </div>
 
@@ -1292,10 +1362,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 </div>
 
-<!-- SPA: 연구 서비스 (주요서비스 + 실적 + 인력구성) -->
+<!-- SPA: 사업분야 (주요서비스 + 연구소가 만든 도구 + 실적 + 인력구성) -->
 <div id="page-research" class="spa-page">
-<div class="subtabs" data-panels="services,rnd,team">
+<div class="subtabs" data-panels="services,tools,rnd,team">
  <button class="subtab active" data-target="services" onclick="switchTab(this)">주요서비스</button>
+ <button class="subtab" data-target="tools" onclick="switchTab(this)">연구소가 만든 도구</button>
  <button class="subtab" data-target="rnd" onclick="switchTab(this)">주요 연구 및 기술개발 실적</button>
  <button class="subtab" data-target="team" onclick="switchTab(this)">분야별 전문인력 구성</button>
 </div>
@@ -1367,6 +1438,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <span class="stag">참여예산 성과측정</span>
  <span class="stag">산학 협력 네트워크</span>
  </div>
+ </div>
+ <div class="svc-card">
+ <div class="svc-icon">🔄</div>
+ <h3>AX BPR 컨설팅</h3>
+ <div class="svc-tags">
+ <span class="stag">핵심 업무(BP) 진단</span>
+ <span class="stag">AI 실증으로 데이터 확보</span>
+ <span class="stag">데이터 기반 업무 재설계(R)</span>
+ <span class="stag">연구소 자체 방법론</span>
+ </div>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- 연구소가 만든 도구 -->
+<section id="tools" class="subtab-panel">
+ <div class="inner">
+ <div class="sec-hd">
+ <div class="sec-tag">Our Tools</div>
+ <h2 class="sec-title">연구소가 만든 도구</h2>
+ <p class="sec-desc">연구 현장에서 필요해서 직접 만들고, 실제로 돌리고 있는 도구입니다</p>
+ <div class="divider"></div>
+ </div>
+ <div class="svc-grid">
+ <div class="svc-card tool-card">
+ <div class="svc-icon">🧭</div>
+ <h3>AI 리터러시 진단 (AI활용 체크업)</h3>
+ <p>'생각하는 나'와 '행동하는 나'의 차이를 확인하는 진단 도구입니다. 개인 순위가 아니라 기관 단위의 AI 활용 수준을 보여주고, 결과를 맞춤 교육으로 연결합니다.</p>
+ <div class="svc-tags">
+ <span class="stag">공공·비영리</span>
+ <span class="stag">소상공인</span>
+ <span class="stag">청소년</span>
+ <span class="stag">특허 출원</span>
+ </div>
+ <a class="tool-link" onclick="showPage('edu')">교육·리터러시에서 자세히 보기 →</a>
  </div>
  </div>
  </div>
@@ -1486,6 +1593,80 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <!-- SPA: 자료실 -->
+<!-- SPA: 교육·리터러시 (관점·진단 + 교육 과정 + 강의 기록) -->
+<div id="page-edu" class="spa-page">
+<div class="subtabs" data-panels="lit-intro,lit-course,lit-record">
+ <button class="subtab active" data-target="lit-intro" onclick="switchTab(this)">AI 리터러시와 진단</button>
+ <button class="subtab" data-target="lit-course" onclick="switchTab(this)">교육 과정</button>
+ <button class="subtab" data-target="lit-record" onclick="switchTab(this)">강의 기록</button>
+</div>
+
+<section id="lit-intro" class="subtab-panel active">
+ <div class="inner">
+ <div class="sec-hd">
+ <div class="sec-tag">AI Literacy</div>
+ <h2 class="sec-title">AI 리터러시, 세 개의 기둥</h2>
+ <p class="sec-desc">AI를 잘 쓰는 것보다 먼저, AI를 제대로 다루는 사람이 되는 것</p>
+ <div class="divider"></div>
+ </div>
+ <div class="lit-axes">
+ <div class="lit-axis"><div class="ax-word">안다</div><p>AI가 무엇을 할 수 있고<br>무엇을 할 수 없는지 이해합니다</p></div>
+ <div class="lit-axis"><div class="ax-word">따진다</div><p>AI가 내놓은 답을 그대로 믿지 않고<br>근거와 맥락을 확인합니다</p></div>
+ <div class="lit-axis"><div class="ax-word">책임진다</div><p>AI를 쓴 결과에 대한 판단과 책임은<br>끝까지 사람이 집니다</p></div>
+ </div>
+ <div class="sec-hd" style="margin-bottom:2rem;">
+ <h2 class="sec-title" style="font-size:1.4rem;">진단에서 교육까지</h2>
+ <p class="sec-desc">'생각하는 나'와 '행동하는 나'의 차이를 먼저 확인하고, 그 결과로 교육을 설계합니다</p>
+ </div>
+ <div class="lit-flow">
+ <div class="lit-step"><b>① 사전 진단</b><span>기관 구성원이 AI 리터러시 진단에 참여</span></div>
+ <div class="lit-arrow">→</div>
+ <div class="lit-step"><b>② 맞춤 강의</b><span>기관 단위 결과를 바탕으로 강의 구성</span></div>
+ <div class="lit-arrow">→</div>
+ <div class="lit-step"><b>③ 재진단</b><span>강의 후 같은 진단으로 변화를 확인</span></div>
+ </div>
+ <div class="lit-cta">
+ <a class="btn-p" style="cursor:pointer;" onclick="openLectureRequest()">기관 진단·강의 신청</a>
+ <p>진단은 개인 순위가 아닌 기관 단위로 결과를 드립니다. 신청하신 기관에 진단 링크를 따로 보내드립니다.</p>
+ </div>
+ </div>
+</section>
+
+<section id="lit-course" class="subtab-panel">
+ <div class="inner">
+ <div class="sec-hd">
+ <div class="sec-tag">Programs</div>
+ <h2 class="sec-title">교육 과정</h2>
+ <p class="sec-desc">현장 실무자를 위한 AI 교육입니다</p>
+ <div class="divider"></div>
+ </div>
+ <div class="course-card">
+ <h3>AI 리터러시 교육</h3>
+ <p>AI 도구 사용법을 넘어, AI를 업무에 들일 때 무엇을 알고, 무엇을 따지고, 무엇을 책임져야 하는지를 다룹니다. 사전 진단 결과를 바탕으로 기관 상황에 맞게 구성합니다.</p>
+ <div class="svc-tags">
+ <span class="stag">대상: 공공기관·비영리 단체</span>
+ <span class="stag">소상공인</span>
+ <span class="stag">사전 진단 → 강의 → 재진단</span>
+ </div>
+ <div style="margin-top:1.4rem;"><a class="btn-p" style="cursor:pointer;" onclick="openLectureRequest()">강의 의뢰하기</a></div>
+ </div>
+ <p class="course-note">다른 교육 과정은 준비가 끝나는 대로 이곳에 추가됩니다.</p>
+ </div>
+</section>
+
+<section id="lit-record" class="subtab-panel">
+ <div class="inner">
+ <div class="sec-hd">
+ <div class="sec-tag">Lecture Records</div>
+ <h2 class="sec-title">강의 기록</h2>
+ <p class="sec-desc">연구소가 실제로 진행한 강의와 교육입니다</p>
+ <div class="divider"></div>
+ </div>
+ <div id="media-lecture-list"><div class="media-empty">불러오는 중입니다...</div></div>
+ </div>
+</section>
+</div>
+
 <div id="page-archive" class="spa-page">
 <!-- ARCHIVE -->
 <section id="archive">
@@ -1595,7 +1776,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="subtabs" data-panels="media-column,media-news,media-video,media-book">
  <button class="subtab active" data-target="media-column" onclick="switchTab(this)">기고·칼럼</button>
  <button class="subtab" data-target="media-news" onclick="switchTab(this)">언론보도</button>
- <button class="subtab" data-target="media-video" onclick="switchTab(this)">방송·영상</button>
+ <button class="subtab" data-target="media-video" onclick="switchTab(this)">쇼츠 시리즈</button>
  <button class="subtab" data-target="media-book" onclick="switchTab(this)">출판물</button>
 </div>
 
@@ -1629,12 +1810,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section id="media-video" class="subtab-panel">
  <div class="inner">
  <div class="sec-hd">
- <div class="sec-tag">Video</div>
- <h2 class="sec-title">방송·영상</h2>
- <p class="sec-desc">방송 출연, 인터뷰, 유튜브 영상 등을 모았습니다</p>
+ <div class="sec-tag">Shorts</div>
+ <h2 class="sec-title">쇼츠 시리즈</h2>
+ <p class="sec-desc">연구소 유튜브 채널의 시리즈별 영상입니다. 새 영상은 유튜브에 올라가면 자동으로 보입니다</p>
  <div class="divider"></div>
  </div>
- <div id="media-video-list"><div class="media-empty">불러오는 중입니다...</div></div>
+ <div id="shorts-series-list"></div>
+ <div id="media-video-list"></div>
+ <div style="text-align:center; margin-top:1.5rem;">
+ <a class="btn-p" href="https://www.youtube.com/@jejuailab/shorts" target="_blank" rel="noopener">유튜브 채널에서 전체 보기</a>
+ </div>
  </div>
 </section>
  
@@ -1659,13 +1844,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <div class="sec-hd">
  <div class="sec-tag">Contact & Apply</div>
  <h2 class="sec-title">문의·신청</h2>
- <p class="sec-desc">목적에 맞는 창구를 선택해 주세요 — 가입, 자문, 용역 신청을 나눠 접수합니다</p>
+ <p class="sec-desc">목적에 맞는 창구를 선택해 주세요 — 가입, 자문, 용역, 강의·진단 신청을 나눠 접수합니다</p>
  <div class="divider"></div>
  </div>
  <div class="join-tabs">
  <button class="join-tab active" onclick="switchJoinTab('member', this)">연구소 가입신청</button>
  <button class="join-tab" onclick="switchJoinTab('consult', this)">자문의뢰</button>
  <button class="join-tab" onclick="switchJoinTab('project', this)">용역의뢰</button>
+ <button class="join-tab" id="lectureJoinTab" onclick="switchJoinTab('lecture', this)">강의·진단 신청</button>
  </div>
  <div id="joinMember" class="join-panel active">
 <!-- MEMBERSHIP 내용 시작 -->
@@ -1798,6 +1984,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <option value="블록체인 / 보안 시스템">블록체인 / 보안 시스템</option>
  <option value="공공정책 / 조직 진단 / 경영 전략">공공정책 / 조직 진단 / 경영 전략</option>
  <option value="지역 현안 / 정책 시뮬레이션">지역 현안 / 정책 시뮬레이션</option>
+ <option value="AI 리터러시 강의·기관 진단">AI 리터러시 강의·기관 진단</option>
  <option value="기타">기타</option>
  </select>
  </div>
@@ -1914,23 +2101,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <img src="qrcode.png" alt="jejuailab.com QR코드" style="width:100px; height:100px; border-radius:8px;">
   <div style="font-size:0.7rem; color:rgba(255,255,255,0.5); margin-top:0.3rem;">QR코드로 접속</div>
 </div>
-  <div style="display:flex; gap:0.7rem; margin-top:0.9rem; flex-wrap:wrap;">
-  <a href="https://www.youtube.com/@jejuailab" target="_blank" rel="noopener"
-     style="display:inline-block; padding:0.45rem 1rem; border-radius:20px; background:#fff; color:#1C1F1D; font-size:0.82rem; font-weight:700; text-decoration:none;">
-    ▶ YouTube
-  </a>
-  <a href="https://www.instagram.com/jejuailab/" target="_blank" rel="noopener"
-     style="display:inline-block; padding:0.45rem 1rem; border-radius:20px; background:#fff; color:#1C1F1D; font-size:0.82rem; font-weight:700; text-decoration:none;">
-    Instagram
-  </a>
-</div>
+  <!-- 유튜브·인스타그램 링크는 상단 메뉴 오른쪽으로 옮겼습니다 (2026-11) -->
  </div>
 
  <div class="ft-col">
  <h4>바로가기</h4>
  <ul>
  <li><a onclick="showPage('intro')" style="cursor:pointer;">연구소 소개</a></li>
- <li><a onclick="showPage('research')" style="cursor:pointer;">연구 서비스</a></li>
+ <li><a onclick="showPage('research')" style="cursor:pointer;">사업분야</a></li>
+ <li><a onclick="showPage('edu')" style="cursor:pointer;">교육·리터러시</a></li>
  <li><a onclick="showPage('archive')" style="cursor:pointer;">자료실</a></li>
  <li><a onclick="showPage('newsletter')" style="cursor:pointer;">주간브리핑</a></li>
  <li><a onclick="showPage('media')" style="cursor:pointer;">미디어룸</a></li>
@@ -2170,8 +2349,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <select id="mCategory">
  <option value="news">언론보도</option>
  <option value="column">기고·칼럼</option>
- <option value="video">방송·영상</option>
+ <option value="video">쇼츠·영상 (개별 등록)</option>
  <option value="book">출판물</option>
+ <option value="lecture">강의 기록</option>
  </select>
  </div>
  <div>
@@ -2267,6 +2447,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       '#home': 'home',
       '#intro': 'intro',
       '#research': 'research',
+      '#business': 'research',
+      '#edu': 'edu',
+      '#literacy': 'edu',
       '#archive': 'archive',
       '#newsletter': 'newsletter',
       '#media': 'media',
@@ -2306,9 +2489,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     document.querySelectorAll('.join-tab').forEach(function(b) { b.classList.remove('active'); });
     document.querySelectorAll('.join-panel').forEach(function(p) { p.classList.remove('active'); });
     btn.classList.add('active');
-    var panelId = tab === 'member' ? 'joinMember' : (tab === 'consult' ? 'joinConsult' : 'joinProject');
+    var panelId = tab === 'member' ? 'joinMember' : ((tab === 'consult' || tab === 'lecture') ? 'joinConsult' : 'joinProject');
     var panel = document.getElementById(panelId);
     if (panel) panel.classList.add('active');
+    // 강의·진단 신청은 자문의뢰 양식을 그대로 쓰고 분야만 미리 골라 둡니다
+    var topic = document.getElementById('consultTopic');
+    if (topic) {
+      if (tab === 'lecture') topic.value = 'AI 리터러시 강의·기관 진단';
+      else if (topic.value === 'AI 리터러시 강의·기관 진단') topic.value = '';
+    }
+  }
+
+  // 교육·리터러시 메뉴의 신청 버튼 → 문의·신청의 강의·진단 탭으로 이동
+  function openLectureRequest() {
+    showPage('join');
+    var btn = document.getElementById('lectureJoinTab');
+    if (btn) switchJoinTab('lecture', btn);
   }
 
   const ADMIN_PW = '581558';
@@ -2620,7 +2816,8 @@ function getMediaThumb(it) {
     }
     const items = mediaItems.filter(it => it.category === category);
     if (!items.length) {
-      const emptyLabel = category === 'news' ? '언론보도' : (category === 'column' ? '기고·칼럼' : '출판물');
+      if (category === 'video') { el.innerHTML = ''; return; }
+      const emptyLabel = { news: '언론보도', column: '기고·칼럼', book: '출판물', lecture: '강의 기록' }[category] || '항목';
       el.innerHTML = `<div class="media-empty">아직 등록된 ${escapeHtml(emptyLabel)}이(가) 없습니다.</div>`;
       return;
     }
@@ -2660,6 +2857,26 @@ function getMediaThumb(it) {
     renderMediaGroup('column', 'media-column-list');
     renderMediaGroup('video', 'media-video-list');
     renderMediaGroup('book', 'media-book-list');
+    renderMediaGroup('lecture', 'media-lecture-list');
+    renderShortsSeries();
+  }
+
+  /* ── 쇼츠 시리즈: 유튜브 재생목록을 그대로 보여줍니다 ──
+     재생목록에 영상을 추가하면 홈페이지에도 자동으로 나타납니다.
+     playlistId 는 유튜브 재생목록 주소의 list= 뒤 값입니다. (예: PLxxxxxxxx) */
+  const SHORTS_SERIES = [
+    { name: 'AI 한걸음 더', playlistId: '' },
+    { name: '정답 말고 질문', playlistId: '' }
+  ];
+  function renderShortsSeries() {
+    const el = document.getElementById('shorts-series-list');
+    if (!el) return;
+    el.innerHTML = SHORTS_SERIES.map(s => {
+      const body = s.playlistId
+        ? `<div class="shorts-frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(s.playlistId)}" title="${escapeHtml(s.name)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
+        : `<div class="media-empty">재생목록 연결을 준비하고 있습니다.</div>`;
+      return `<div class="shorts-series"><h3>${escapeHtml(s.name)}</h3>${body}</div>`;
+    }).join('');
   }
 
   function resetMediaForm() {
@@ -3354,7 +3571,30 @@ function getMediaThumb(it) {
     }
     await fetchArchiveItems();
     await fetchMediaItems();
+    renderHomeLatest();
   })();
+
+  // 홈 '최신 소식': 각 업데이트형 메뉴의 가장 최근 글 하나씩
+  function renderHomeLatest() {
+    const el = document.getElementById('home-latest-grid');
+    if (!el) return;
+    const cut = (t, n) => { t = String(t || ''); return t.length > n ? t.slice(0, n) + '…' : t; };
+    const cards = [];
+    const nl = (typeof nlIssues !== 'undefined' && nlIssues.length) ? nlIssues[0] : null;
+    if (nl) cards.push({ kind: '주간브리핑', title: '제' + nl.issue + '호 주간브리핑', desc: nl.summary, date: nl.date, go: "showPage('newsletter')" });
+    const ar = (typeof archiveItems !== 'undefined' && archiveItems.length) ? archiveItems[0] : null;
+    if (ar) cards.push({ kind: '자료실', title: ar.title, desc: ar.summary, date: ar.date, go: "showPage('archive')" });
+    const media = (typeof mediaItems !== 'undefined') ? mediaItems.filter(m => m.category === 'column' || m.category === 'news') : [];
+    if (media.length) cards.push({ kind: '미디어룸', title: media[0].title, desc: media[0].source, date: media[0].date, go: "showPage('media')" });
+    if (!cards.length) { document.getElementById('home-latest').style.display = 'none'; return; }
+    el.innerHTML = cards.map(c => `
+      <div class="latest-card" onclick="${c.go}">
+        <div class="lc-kind">${escapeHtml(c.kind)}</div>
+        <h3>${escapeHtml(cut(c.title, 60))}</h3>
+        <p>${escapeHtml(cut(c.desc, 90))}</p>
+        ${c.date ? `<div class="lc-date">${escapeHtml(c.date)}</div>` : ''}
+      </div>`).join('');
+  }
 </script>
 
 <script>
