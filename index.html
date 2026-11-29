@@ -2149,11 +2149,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  </div>
  <div class="pw-panel">
  <h3>AI융합연구소 관리자</h3>
- <p>비밀번호를 입력하세요</p>
- <input class="pw-input" type="password" id="pwInput" placeholder="비밀번호" onkeydown="if(event.key==='Enter')checkPw()" />
+ <p>관리자 계정으로 로그인하세요</p>
+ <input class="pw-input" type="email" id="pwEmail" placeholder="이메일" autocomplete="username" style="margin-bottom:0.6rem;" onkeydown="if(event.key==='Enter')checkPw()" />
+ <br>
+ <input class="pw-input" type="password" id="pwInput" placeholder="비밀번호" autocomplete="current-password" onkeydown="if(event.key==='Enter')checkPw()" />
  <br>
  <button class="pw-btn" onclick="checkPw()">로그인</button>
- <div class="pw-err" id="pwErr">❌ 비밀번호가 틀렸습니다</div>
+ <div class="pw-err" id="pwErr">❌ 이메일 또는 비밀번호가 맞지 않습니다</div>
  </div>
  </div>
  <!-- 관리 화면 -->
@@ -2512,7 +2514,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (btn) switchJoinTab('lecture', btn);
   }
 
-  const ADMIN_PW = '581558';
+  // 관리자 인증은 Supabase 로그인(이메일·비밀번호)으로 합니다. 비밀번호는 코드에 두지 않습니다.
   const NL_KEY = 'aijeju_newsletter';
   const LEGACY_ARCH_KEY = 'aijeju_archive';
 
@@ -3315,12 +3317,21 @@ function getMediaThumb(it) {
   function closeAdmin() {
     document.getElementById('adminOverlay').classList.remove('open');
     document.body.classList.remove('admin-mode');
+    if (sb) sb.auth.signOut();
     renderArch();
     renderNewsletter();
     renderMedia();
   }
-  function checkPw() {
-    if (document.getElementById('pwInput').value === ADMIN_PW) {
+  async function checkPw() {
+    const errEl = document.getElementById('pwErr');
+    errEl.style.display = 'none';
+    if (!sb) { alert('Supabase 연결 정보가 없습니다.'); return; }
+    const email = (document.getElementById('pwEmail').value || '').trim();
+    const password = document.getElementById('pwInput').value || '';
+    if (!email || !password) { errEl.style.display = 'block'; return; }
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+    document.getElementById('pwInput').value = '';
+    if (!error) {
       document.getElementById('pwScreen').style.display = 'none';
       document.getElementById('adminScreen').style.display = 'block';
       document.body.classList.add('admin-mode');
