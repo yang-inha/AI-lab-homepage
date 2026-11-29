@@ -2946,7 +2946,7 @@ function getMediaThumb(it) {
   /* ── 기사 링크로 제목·언론사·날짜·사진 자동 채우기 ──
      브라우저는 다른 사이트 내용을 직접 읽을 수 없어서,
      구글 앱스 스크립트(아래 주소)가 대신 기사 페이지를 읽어 줍니다. */
-  const LINK_PREVIEW_URL = '';
+  const LINK_PREVIEW_URL = 'https://script.google.com/macros/s/AKfycbzVtSlA3XZMtAUcr1gLSIb28jEYiw3GLIFnZOMZuqCkQBLrRYbpkaq_B2FGxokVEEHcDg/exec';
   async function autofillMediaFromLink() {
     const msg = document.getElementById('mAutofillMsg');
     const link = ensureHttps(document.getElementById('mLink').value.trim());
