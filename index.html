@@ -2396,7 +2396,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  </select>
  </div>
  <div>
- <label>날짜 (예: 2026.07.23)</label>
+ <label id="mDateLabel">날짜 (예: 2026.07.23)</label>
  <input type="text" id="mDate" placeholder="2026.07.23" />
  </div>
  </div>
@@ -2421,7 +2421,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <input type="text" id="mImage" placeholder="예: PI01.png 또는 https://이미지주소" />
  <div class="field-help">index.html과 같은 폴더에 올린 이미지라면 파일명만 적어도 됩니다.</div>
  </div>
- <div class="field-help" style="margin-bottom:0.8rem;">쇼츠 시리즈 등록: 제목 = 시리즈명 / 출처 = '진행 중' 또는 '완결' / 원문 링크 = 유튜브 재생목록 주소. 사진은 비워 두세요.</div>
+ <div class="field-help" style="margin-bottom:0.8rem;">쇼츠 시리즈 등록: 표시 순서 = 1, 2, 3… / 제목 = 시리즈명 / 출처 = '진행 중' 또는 '완결' / 원문 링크 = 유튜브 재생목록 주소. 사진은 비워 두세요.</div>
  <div class="archive-form-actions">
  <button class="af-add-btn" id="mediaSubmitBtn" onclick="addMedia()">등록하기</button>
  <button class="af-cancel-btn" id="mediaCancelBtn" onclick="cancelMediaEdit()">수정 취소</button>
@@ -2932,6 +2932,8 @@ function getMediaThumb(it) {
     const series = (typeof mediaItems !== 'undefined' ? mediaItems : []).filter(m => m.category === 'series' && playlistIdFrom(m.link));
     const isDone = m => /완결|종료/.test(m.source || '');
     const card = m => `<div class="shorts-series"><h3>${escapeHtml(m.title || '')}${isDone(m) ? ' <span class="stag">완결</span>' : ''}</h3>${ytFrame(playlistIdFrom(m.link), m.title || '')}</div>`;
+    const order = m => { const n = parseInt(String(m.date || '').replace(/[^0-9]/g, ''), 10); return isNaN(n) || n > 999 ? 999 : n; };
+    series.sort((a, b) => order(a) - order(b));
     const ongoing = series.filter(m => !isDone(m));
     const done = series.filter(isDone);
     html += ongoing.map(card).join('');
@@ -2985,18 +2987,20 @@ function getMediaThumb(it) {
     const cat = document.getElementById('mCategory');
     if (!cat) return;
     const isSeries = cat.value === 'series';
-    const dateBox = document.getElementById('mDate')?.parentElement;   // 분류 옆 칸만
-    if (dateBox) dateBox.style.visibility = isSeries ? 'hidden' : '';
+    // 시리즈일 때는 날짜 칸을 '표시 순서' 칸으로 씁니다 (숫자가 작을수록 앞)
+    const dl = document.getElementById('mDateLabel');
+    if (dl) dl.textContent = isSeries ? '표시 순서 (1, 2, 3… 작을수록 앞)' : '날짜 (예: 2026.07.23)';
     const imgRow = document.getElementById('mImage')?.closest('.af-row');
     if (imgRow) imgRow.style.display = isSeries ? 'none' : '';
     const btn = document.querySelector('[onclick="autofillMediaFromLink()"]');
     if (btn) btn.style.display = isSeries ? 'none' : '';
     const ph = (id, a, b) => { const el = document.getElementById(id); if (el) el.placeholder = isSeries ? a : b; };
+    ph('mDate', '예: 1', '2026.07.23');
     ph('mTitle', '시리즈 이름 (예: AI와 제주)', '기사·칼럼·도서 제목');
     ph('mSource', "'진행 중' 또는 '완결'", '예: 제주의소리 연재');
     ph('mLink', '유튜브 재생목록 주소 (예: https://www.youtube.com/playlist?list=PL...)', 'https://... (기사 주소를 넣고 오른쪽 버튼을 누르세요)');
     const msg = document.getElementById('mAutofillMsg');
-    if (msg) msg.textContent = isSeries ? '재생목록 주소만 넣으면 됩니다. 날짜·사진은 필요 없어요. 새 영상은 재생목록에 넣으면 자동으로 보입니다.' : "기사 주소를 넣고 '자동 채우기'를 누르면 제목·언론사·날짜·사진이 채워집니다.";
+    if (msg) msg.textContent = isSeries ? '재생목록 주소와 표시 순서만 넣으면 됩니다. 사진은 필요 없어요. 새 영상은 재생목록에 넣으면 자동으로 보입니다.' : "기사 주소를 넣고 '자동 채우기'를 누르면 제목·언론사·날짜·사진이 채워집니다.";
   }
   document.addEventListener('change', e => { if (e.target && e.target.id === 'mCategory') toggleMediaFormByCategory(); });
 
