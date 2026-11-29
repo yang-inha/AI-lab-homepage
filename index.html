@@ -2375,7 +2375,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  </div>
  <div class="af-row af-full">
  <label>원문 링크</label>
- <input type="url" id="mLink" placeholder="https://..." />
+ <div style="display:flex; gap:0.5rem;">
+ <input type="url" id="mLink" placeholder="https://... (기사 주소를 넣고 오른쪽 버튼을 누르세요)" style="flex:1;" />
+ <button type="button" class="af-add-btn" style="margin-top:0; white-space:nowrap;" onclick="autofillMediaFromLink()">🔗 자동 채우기</button>
+ </div>
+ <div class="field-help" id="mAutofillMsg">기사 주소를 넣고 '자동 채우기'를 누르면 제목·언론사·날짜·사진이 채워집니다.</div>
  </div>
  <div class="af-row af-full">
  <label>사진 URL (또는 파일명)</label>
@@ -2938,6 +2942,34 @@ function getMediaThumb(it) {
   }
 
   function cancelMediaEdit() { resetMediaForm(); }
+
+  /* ── 기사 링크로 제목·언론사·날짜·사진 자동 채우기 ──
+     브라우저는 다른 사이트 내용을 직접 읽을 수 없어서,
+     구글 앱스 스크립트(아래 주소)가 대신 기사 페이지를 읽어 줍니다. */
+  const LINK_PREVIEW_URL = '';
+  async function autofillMediaFromLink() {
+    const msg = document.getElementById('mAutofillMsg');
+    const link = ensureHttps(document.getElementById('mLink').value.trim());
+    if (!link) { msg.textContent = '먼저 기사 주소를 넣어 주세요.'; return; }
+    if (!LINK_PREVIEW_URL) { msg.textContent = '자동 채우기 연결(앱스 스크립트 주소)이 아직 설정되지 않았습니다.'; return; }
+    msg.textContent = '기사 정보를 불러오는 중입니다...';
+    try {
+      const res = await fetch(LINK_PREVIEW_URL + '?url=' + encodeURIComponent(link));
+      const d = await res.json();
+      if (d.error) { msg.textContent = '불러오지 못했습니다: ' + d.error; return; }
+      const set = (id, v) => { const el = document.getElementById(id); if (el && v && !el.value.trim()) el.value = v; };
+      document.getElementById('mTitle').value = d.title || document.getElementById('mTitle').value;
+      set('mSource', d.site);
+      set('mDate', d.date);
+      set('mImage', d.image);
+      const cat = document.getElementById('mCategory');
+      if (cat && cat.value === 'news' && /칼럼|기고|오피니언/.test((d.title || '') + ' ' + (d.section || ''))) cat.value = 'column';
+      msg.textContent = '✅ 채웠습니다. 내용을 확인하고 등록하기를 누르세요.';
+    } catch (e) {
+      console.error(e);
+      msg.textContent = '불러오지 못했습니다. 주소를 확인하거나 직접 입력해 주세요.';
+    }
+  }
 
   async function addMedia() {
     if (!sb) { alert('Supabase Publishable key를 먼저 넣어 주세요.'); return; }
