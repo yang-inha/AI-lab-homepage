@@ -2880,7 +2880,7 @@ function getMediaThumb(it) {
   const YT_CHANNEL_ID = 'UCfJOSZviO113AfbCmsy96xg';
   function playlistIdFrom(v) {
     v = String(v || '').trim();
-    const m = v.match(/[?&]list=([A-Za-z0-9_-]+)/);
+    const m = v.match(/[?&]list=([A-Za-z0-9_-]+)/) || v.match(/\/playlist\/([A-Za-z0-9_-]+)/);
     if (m) return m[1];
     return /^[A-Za-z0-9_-]{10,}$/.test(v) ? v : '';
   }
@@ -2916,6 +2916,7 @@ function getMediaThumb(it) {
     const catEl = document.getElementById('mCategory');
     if (catEl) catEl.value = 'news';
     setMediaFormMode(false);
+    if (typeof toggleMediaFormByCategory === 'function') toggleMediaFormByCategory();
   }
 
   function setMediaFormMode(editing = false) {
@@ -2938,10 +2939,31 @@ function getMediaThumb(it) {
     document.getElementById('mLink').value = item.link || '';
     document.getElementById('mImage').value = item.image_url || '';
     setMediaFormMode(true);
+    toggleMediaFormByCategory();
     document.getElementById('adminMedia')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function cancelMediaEdit() { resetMediaForm(); }
+
+  // 분류가 '쇼츠 시리즈'면 필요한 칸만 보이고 안내 문구를 바꿉니다
+  function toggleMediaFormByCategory() {
+    const cat = document.getElementById('mCategory');
+    if (!cat) return;
+    const isSeries = cat.value === 'series';
+    const dateBox = document.getElementById('mDate')?.parentElement;   // 분류 옆 칸만
+    if (dateBox) dateBox.style.visibility = isSeries ? 'hidden' : '';
+    const imgRow = document.getElementById('mImage')?.closest('.af-row');
+    if (imgRow) imgRow.style.display = isSeries ? 'none' : '';
+    const btn = document.querySelector('[onclick="autofillMediaFromLink()"]');
+    if (btn) btn.style.display = isSeries ? 'none' : '';
+    const ph = (id, a, b) => { const el = document.getElementById(id); if (el) el.placeholder = isSeries ? a : b; };
+    ph('mTitle', '시리즈 이름 (예: AI와 제주)', '기사·칼럼·도서 제목');
+    ph('mSource', "'진행 중' 또는 '완결'", '예: 제주의소리 연재');
+    ph('mLink', '유튜브 재생목록 주소 (예: https://www.youtube.com/playlist?list=PL...)', 'https://... (기사 주소를 넣고 오른쪽 버튼을 누르세요)');
+    const msg = document.getElementById('mAutofillMsg');
+    if (msg) msg.textContent = isSeries ? '재생목록 주소만 넣으면 됩니다. 날짜·사진은 필요 없어요. 새 영상은 재생목록에 넣으면 자동으로 보입니다.' : "기사 주소를 넣고 '자동 채우기'를 누르면 제목·언론사·날짜·사진이 채워집니다.";
+  }
+  document.addEventListener('change', e => { if (e.target && e.target.id === 'mCategory') toggleMediaFormByCategory(); });
 
   /* ── 기사 링크로 제목·언론사·날짜·사진 자동 채우기 ──
      브라우저는 다른 사이트 내용을 직접 읽을 수 없어서,
