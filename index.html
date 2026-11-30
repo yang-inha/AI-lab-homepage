@@ -2617,11 +2617,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       publisher: issueObj.publisher, summary: issueObj.summary,
       articles: JSON.stringify(issueObj.articles), editorial: issueObj.editorial
     };
+    var res;
     if (issueObj.dbId) {
-      await sb.from('newsletter_issues').update(payload).eq('id', issueObj.dbId);
+      res = await sb.from('newsletter_issues').update(payload).eq('id', issueObj.dbId);
     } else {
-      var { data } = await sb.from('newsletter_issues').insert([payload]).select();
-      if (data && data[0]) issueObj.dbId = data[0].id;
+      res = await sb.from('newsletter_issues').insert([payload]).select();
+      if (res.data && res.data[0]) issueObj.dbId = res.data[0].id;
+    }
+    if (res && res.error) {
+      console.error('주간브리핑 저장 실패:', res.error);
+      alert('⚠️ 저장에 실패했습니다. 관리자 로그인이 풀렸을 수 있어요. 창을 닫고 다시 로그인한 뒤 저장해 주세요.');
+      throw res.error;
     }
   }
 
@@ -2730,6 +2736,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
 
   function renderArch() {
+    if (typeof renderHomeLatest === 'function') setTimeout(renderHomeLatest, 0);
     const list = document.getElementById('arch-list');
     const activeBtn = document.querySelector('.atab.on');
     const activeTab = activeBtn?.dataset.type || 'all';
@@ -2909,6 +2916,7 @@ function getMediaThumb(it) {
     renderMediaGroup('book', 'media-book-list');
     renderMediaGroup('lecture', 'media-lecture-list');
     renderShortsSeries();
+    if (typeof renderHomeLatest === 'function') renderHomeLatest();
   }
 
   /* ── 쇼츠 시리즈 ──
@@ -3185,6 +3193,7 @@ function getMediaThumb(it) {
       }
     });
     container.innerHTML = html;
+    if (typeof renderHomeLatest === 'function') renderHomeLatest();
   }
 
   function buildIssueHtml(nl, isLatest) {
@@ -3716,7 +3725,8 @@ function getMediaThumb(it) {
     if (ar) cards.push({ kind: '자료실', title: ar.title, desc: ar.summary, date: ar.date, go: "showPage('archive')" });
     const media = (typeof mediaItems !== 'undefined') ? mediaItems.filter(m => m.category === 'column' || m.category === 'news') : [];
     if (media.length) cards.push({ kind: '미디어룸', title: media[0].title, desc: media[0].source, date: media[0].date, go: "showPage('media')" });
-    if (!cards.length) { document.getElementById('home-latest').style.display = 'none'; return; }
+    document.getElementById('home-latest').style.display = cards.length ? '' : 'none';
+    if (!cards.length) return;
     // 메뉴 아래 한 줄 속보 띠
     const tk = document.getElementById('home-ticker'), tki = document.getElementById('home-ticker-inner');
     if (tk && tki) {
