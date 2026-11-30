@@ -2010,14 +2010,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <div class="inner">
  <div class="consult-wrap">
  <div class="sec-hd">
- <div class="sec-tag">Contact</div>
- <h2 class="sec-title">자문의뢰</h2>
- <p class="sec-desc">공공기관, 기업, 연구자, 지역 현안 담당자가 AI·데이터·정책·연구방법 관련 자문을 신청할 수 있습니다. 신청 내용은 접수 후 검토되며, 필요 시 담당자가 개별 연락드립니다.</p>
+ <div class="sec-tag" id="consultTag">Contact</div>
+ <h2 class="sec-title" id="consultTitle">자문의뢰</h2>
+ <p class="sec-desc" id="consultDesc">공공기관, 기업, 연구자, 지역 현안 담당자가 AI·데이터·정책·연구방법 관련 자문을 신청할 수 있습니다. 신청 내용은 접수 후 검토되며, 필요 시 담당자가 개별 연락드립니다.</p>
  <div class="divider"></div>
  </div>
  <div class="cform">
  <div class="consult-guide">
- <p><strong>안내:</strong> 기관/기업명, 담당자명, 연락처, 자문 분야, 자문 내용은 필수 입력입니다.</p>
+ <p id="consultGuide"><strong>안내:</strong> 기관/기업명, 담당자명, 연락처, 자문 분야, 자문 내용은 필수 입력입니다.</p>
  <p>접수된 내용은 내부 검토 후 연락드리며, 제출 후 잠시 뒤 접수 안내 문구가 바뀝니다.</p>
  </div>
  <form id="consultForm" action="https://script.google.com/macros/s/AKfycbyWYTwbbpqrERCxBoJAlvSXSOcK-zulL2HeZ1TuiTKjudNfkkj7w5GXb2rBwNuGdaF9Sw/exec" method="GET" target="consultHiddenFrame" onsubmit="return handleConsultSubmit();">
@@ -2035,7 +2035,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  </div>
  <div class="frow">
  <div class="fgrp fcol2">
- <label for="consultTopic">자문 분야 *</label>
+ <label for="consultTopic" id="consultTopicLabel">자문 분야 *</label>
  <select id="consultTopic" name="topic" required>
  <option value="">-- 분야 선택 --</option>
  <option value="AI / 빅데이터 분석 (NPI, 수요 예측 등)">AI / 빅데이터 분석 (NPI, 수요 예측 등)</option>
@@ -2049,9 +2049,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  </div>
  </div>
  <div class="frow">
- <div class="fgrp fcol2"><label for="consultMessage">자문 내용 *</label><textarea id="consultMessage" name="message" placeholder="자문 요청 내용을 간략히 기재해 주세요..." required></textarea></div>
+ <div class="fgrp fcol2"><label for="consultMessage" id="consultMessageLabel">자문 내용 *</label><textarea id="consultMessage" name="message" placeholder="자문 요청 내용을 간략히 기재해 주세요..." required></textarea></div>
  </div>
- <input type="hidden" name="source_page" value="https://jejuailab.com/#consult" />
+ <input type="hidden" id="consultSource" name="source_page" value="https://jejuailab.com/#consult" />
  <button id="consultSubmitBtn" class="fsub" type="submit">자문 신청하기</button>
  <p id="consultStatus" class="consult-status">필수 항목을 입력한 뒤 자문 신청하기 버튼을 눌러 주세요.</p>
  </form>
@@ -2565,6 +2565,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if (tab === 'lecture') topic.value = 'AI 리터러시 강의·기관 진단';
       else if (topic.value === 'AI 리터러시 강의·기관 진단') topic.value = '';
     }
+    if (tab === 'lecture' || tab === 'consult') setConsultMode(tab);
+  }
+
+  // 자문의뢰 양식을 '강의·진단 신청'으로도 쓰기: 제목·안내·버튼 문구만 바꿉니다 (접수 시트는 같음, 분야로 구분)
+  var CONSULT_TEXT = {
+    consult: { tag: 'Contact', title: '자문의뢰',
+      desc: '공공기관, 기업, 연구자, 지역 현안 담당자가 AI·데이터·정책·연구방법 관련 자문을 신청할 수 있습니다. 신청 내용은 접수 후 검토되며, 필요 시 담당자가 개별 연락드립니다.',
+      guide: '<strong>안내:</strong> 기관/기업명, 담당자명, 연락처, 자문 분야, 자문 내용은 필수 입력입니다.',
+      topic: '자문 분야 *', msg: '자문 내용 *', ph: '자문 요청 내용을 간략히 기재해 주세요...',
+      btn: '자문 신청하기', status: '필수 항목을 입력한 뒤 자문 신청하기 버튼을 눌러 주세요.', src: 'https://jejuailab.com/#consult' },
+    lecture: { tag: 'Lecture & Diagnosis', title: '강의·진단 신청',
+      desc: '기관 단위 AI 리터러시 진단과 맞춤 강의를 신청할 수 있습니다. 신청하신 기관에 진단 링크를 따로 보내드리고, 진단 결과를 바탕으로 강의를 구성합니다.',
+      guide: '<strong>안내:</strong> 기관/기업명, 담당자명, 연락처, 신청 분야, 신청 내용은 필수 입력입니다.',
+      topic: '신청 분야 *', msg: '신청 내용 *', ph: '대상 인원, 희망 시기, 강의 형태(진단만 / 진단+강의) 등을 적어 주세요...',
+      btn: '강의·진단 신청하기', status: '필수 항목을 입력한 뒤 강의·진단 신청하기 버튼을 눌러 주세요.', src: 'https://jejuailab.com/#lecture' }
+  };
+  function setConsultMode(mode) {
+    var t = CONSULT_TEXT[mode]; if (!t) return;
+    window.CONSULT_MODE = mode;
+    var set = function (id, v, html) { var el = document.getElementById(id); if (el) { if (html) el.innerHTML = v; else el.textContent = v; } };
+    set('consultTag', t.tag); set('consultTitle', t.title); set('consultDesc', t.desc);
+    set('consultGuide', t.guide, true); set('consultTopicLabel', t.topic); set('consultMessageLabel', t.msg);
+    var btn = document.getElementById('consultSubmitBtn'); if (btn && !btn.disabled) btn.textContent = t.btn;
+    set('consultStatus', t.status);
+    var m = document.getElementById('consultMessage'); if (m) m.placeholder = t.ph;
+    var src = document.getElementById('consultSource'); if (src) src.value = t.src;
   }
 
   // 교육·리터러시 메뉴의 신청 버튼 → 문의·신청의 강의·진단 탭으로 이동
@@ -3934,13 +3960,13 @@ window.addEventListener('DOMContentLoaded', function () {
     form.reset();
 
     if (statusEl) {
-      statusEl.textContent = '✅ 자문의뢰가 정상적으로 접수되었습니다. 검토 후 연락드리겠습니다.';
+      statusEl.textContent = window.CONSULT_MODE === 'lecture' ? '✅ 강의·진단 신청이 정상적으로 접수되었습니다. 검토 후 연락드리겠습니다.' : '✅ 자문의뢰가 정상적으로 접수되었습니다. 검토 후 연락드리겠습니다.';
       statusEl.style.color = '#008B8B';
     }
     if (submitBtn) {
       submitBtn.disabled = false;
       submitBtn.style.opacity = '1';
-      submitBtn.textContent = '자문 신청하기';
+      submitBtn.textContent = window.CONSULT_MODE === 'lecture' ? '강의·진단 신청하기' : '자문 신청하기';
     }
   });
 
