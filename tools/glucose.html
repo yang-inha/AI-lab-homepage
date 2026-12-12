@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>혈당 기록 체험판</title>
+<title>혈당 기록</title>
 <meta name="claude:search" content="혈당 수치를 날짜와 시간대별로 적고 그래프로 보는 간단한 기록 도구의 체험판입니다. 날짜, 시간대, 혈당, 먹은 것, 메모를 입력하고 고치거나 지울 수 있습니다. 큰 글씨와 단순한 화면으로 어르신도 쓰기 쉽게 만든 건강 일지, 혈당 수첩 형태입니다.">
+<link rel="manifest" href="glucose.webmanifest">
+<meta name="theme-color" content="#c8372d">
+<link rel="icon" href="glucose-192.png">
+<link rel="apple-touch-icon" href="glucose-apple.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="혈당 기록">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +40,7 @@ header p{margin:6px 0 0;font-size:16px;opacity:.95}
 <header>
   <h1>혈당 기록</h1>
   <p>재고 나서 바로 적고, 일주일 흐름을 한눈에 봐요.</p>
-  <span class="demo">체험판 · 예시 기록이 들어 있어요</span>
+  <span class="demo" id="demoTag">처음엔 예시 기록이 들어 있어요</span>
 </header>
 
 <style>
@@ -115,6 +122,20 @@ footer{margin-top:24px;text-align:center;font-weight:800}
   <button id="clearBtn">예시 기록 모두 지우기</button>
   <button id="seedBtn">예시 기록 다시 넣기</button>
 </div>
+<style>
+.home{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:18px}
+.home h2{font-size:19px}
+.home ol{margin:8px 0 0;padding-inline-start:1.3em;font-size:16px}
+.home li{margin:4px 0}
+</style>
+<section class="home" id="homeGuide">
+  <h2>폰에 앱처럼 깔아 두기</h2>
+  <ol>
+    <li><b>아이폰</b>: 사파리로 이 화면을 열고 아래쪽 공유 버튼 → <b>홈 화면에 추가</b></li>
+    <li><b>갤럭시</b>: 크롬으로 이 화면을 열고 오른쪽 위 ⋮ → <b>홈 화면에 추가</b> (또는 앱 설치)</li>
+  </ol>
+  <p style="margin:8px 0 0;font-size:15px;color:var(--sub)">홈 화면의 '혈당 기록' 아이콘을 누르면 앱처럼 열리고, 인터넷이 없어도 열려요.</p>
+</section>
 <p class="note"><b>기록은 이 기기(폰·컴퓨터)에만 저장돼요.</b> 연구소를 포함해 누구에게도 보내지 않아요. 브라우저 기록을 지우면 함께 지워질 수 있어요.<br><b>참고용 기록 도구예요.</b> 진료나 처방을 대신하지 않아요. 수치가 걱정되면 담당 의사와 상의해 주세요.</p>
 <footer><a href="https://jejuailab.com/#tools" style="color:inherit">사단법인 AI융합연구소</a></footer>
 
@@ -231,6 +252,9 @@ function draw() {
 const ro = new ResizeObserver(draw); ro.observe(svg);
 
 paintPeriod(); resetForm(); render();
+// 홈 화면에 추가해서 앱으로 열었으면 설치 안내는 숨긴다
+if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) $('homeGuide').hidden = true;
+if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('glucose-sw.js').catch(() => {}); } catch (e) {} }
 }
 </script>
 </body>
