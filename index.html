@@ -513,7 +513,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
 
     /* ── CONSULT ── */
-    #consult, #project, #membership { background: linear-gradient(155deg, var(--navy-dark), var(--navy)); }
+    #consult, #project, #membership, #airequest { background: linear-gradient(155deg, var(--navy-dark), var(--navy)); }
     .consult-wrap { max-width: 700px; margin: 0 auto; }
     .consult-wrap .sec-tag { color: var(--cyan-light); }
     .consult-wrap .sec-title { color: #fff; }
@@ -1144,6 +1144,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .course-note { text-align: center; font-size: 0.82rem; color: var(--gray-600); margin-top: 1.5rem; }
     .tool-card .tool-link { display: inline-block; margin-top: 1rem; font-size: 0.82rem; font-weight: 700; color: var(--cyan); cursor: pointer; }
     .tool-card p { font-size: 0.84rem; color: var(--gray-600); line-height: 1.65; margin-bottom: 0.9rem; }
+    .tool-card .tool-note { font-size: 0.78rem; color: var(--gray-500, #6b7280); background: var(--gray-100, #f3f4f6); border-radius: 8px; padding: 0.6rem 0.75rem; margin: 0.4rem 0 0; }
+    .tool-cta { margin-top: 2rem; padding: 1.4rem 1.5rem; border-radius: 14px; background: var(--gray-100, #f3f4f6); display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .tool-cta p { margin: 0; flex: 1 1 320px; font-size: 0.92rem; line-height: 1.7; }
+    .request-q-hint { font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 0.3rem; }
     .shorts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.8rem; margin-bottom: 2rem; }
     .shorts-series { margin: 0; }
     .shorts-series h3 { color: var(--navy); font-size: 1rem; margin-bottom: 0.7rem; }
@@ -1518,22 +1522,47 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <div class="sec-hd">
  <div class="sec-tag">Our Tools</div>
  <h2 class="sec-title">연구소가 만든 도구</h2>
- <p class="sec-desc">연구 현장에서 필요해서 직접 만들고, 실제로 돌리고 있는 도구입니다</p>
+ <p class="sec-desc">연구소가 먼저 가족과 일터의 불편을 AI로 풀어 본 도구입니다. 누구나 무료로 써 보실 수 있어요.</p>
  <div class="divider"></div>
  </div>
  <div class="svc-grid">
  <div class="svc-card tool-card">
  <div class="svc-icon">🧭</div>
- <h3>AI 리터러시 진단 (AI활용 체크업)</h3>
- <p>'생각하는 나'와 '행동하는 나'의 차이를 확인하는 진단 도구입니다. 개인 순위가 아니라 기관 단위의 AI 활용 수준을 보여주고, 결과를 맞춤 교육으로 연결합니다.</p>
+ <h3>AI활용 체크업</h3>
+ <p>'생각하는 나'와 '행동하는 나'를 나란히 비춰 보는 진단입니다. 질문에 답하고 AI와 짧은 일 3가지를 직접 해 보면, 나의 AI 활용 스타일과 다음에 해 볼 한 가지를 알려 드려요. 10분 안팎, 이름은 묻지 않아요.</p>
  <div class="svc-tags">
- <span class="stag">공공·비영리</span>
  <span class="stag">소상공인</span>
- <span class="stag">청소년</span>
+ <span class="stag">공공·비영리</span>
  <span class="stag">특허 출원</span>
  </div>
- <a class="tool-link" onclick="showPage('edu')">교육·리터러시에서 자세히 보기 →</a>
+ <a class="tool-link" href="https://think-act.jejuailab.com" target="_blank" rel="noopener">직접 해 보기 →</a>
  </div>
+ <div class="svc-card tool-card">
+ <div class="svc-icon">🎹</div>
+ <h3>악보로 MR 만들기</h3>
+ <p>PDF 악보를 올리면 피아노 반주 음원(MR)으로 만들어 줍니다. 노래 연습할 반주가 없어서 아쉬웠던 가족의 부탁으로 만들었어요.</p>
+ <div class="svc-tags">
+ <span class="stag">생활</span>
+ <span class="stag">음악</span>
+ </div>
+ <p class="tool-note">본인이 쓸 권리가 있는 악보만 올려 주세요. 만든 음원은 개인 연습용으로 써 주세요. 한동안 아무도 안 쓰면 잠들어 있어서, 처음 열 때 1분쯤 기다려 주세요.</p>
+ <a class="tool-link" href="https://huggingface.co/spaces/inha71/piano-mr-maker" target="_blank" rel="noopener">직접 해 보기 →</a>
+ </div>
+ <div class="svc-card tool-card">
+ <div class="svc-icon">🩸</div>
+ <h3>혈당 기록</h3>
+ <p>재고 나서 바로 적고, 일주일 흐름을 그래프로 한눈에 봅니다. 가족의 혈당 관리를 돕기 위해 만들었어요. 큰 글씨와 단순한 화면으로 어르신도 쓰기 쉽습니다.</p>
+ <div class="svc-tags">
+ <span class="stag">생활</span>
+ <span class="stag">건강 기록</span>
+ </div>
+ <p class="tool-note">체험판입니다. 기록은 쓰시는 기기에만 저장되고 연구소로 보내지 않아요. 참고용 기록 도구이며 진료를 대신하지 않습니다.</p>
+ <a class="tool-link" href="tools/glucose.html" target="_blank" rel="noopener">체험판 써 보기 →</a>
+ </div>
+ </div>
+ <div class="tool-cta">
+ <p><strong>이런 도구, 내 일에도 있었으면 좋겠다면?</strong> AI로 해 보고 싶은데 어려운 일, 힘든 일, 해결하고 싶은 일을 알려 주세요. 연구소가 골라서 AI로 해결해 드립니다.</p>
+ <a class="btn-p" style="cursor:pointer;" onclick="openAIRequest()">AI 해결 요청하기</a>
  </div>
  </div>
 </section>
@@ -1911,6 +1940,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <button class="join-tab" onclick="switchJoinTab('consult', this)">자문의뢰</button>
  <button class="join-tab" onclick="switchJoinTab('project', this)">용역의뢰</button>
  <button class="join-tab" id="lectureJoinTab" onclick="switchJoinTab('lecture', this)">강의·진단 신청</button>
+ <button class="join-tab" id="requestJoinTab" onclick="switchJoinTab('request', this)">AI 해결 요청</button>
  </div>
  <div id="joinMember" class="join-panel active">
 <!-- MEMBERSHIP 내용 시작 -->
@@ -1927,9 +1957,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  </div>
  <div class="cform">
  <div class="consult-guide">
- <p><strong>안내:</strong> 회원은 연구소 활동 참여를 위한 신청입니다. 기관협력 신청은 공동연구, 정책 자문, 행사 및 실무 협력을 위한 공식 접수 창구입니다.</p>
- <p>기관협력은 무료입니다.</p>
- <p>개인회원 가입비는 없으며, 연회비 120,000원 또는 종신회비 500,000원입니다. 신청 후 계좌번호는 담당자가 개별적으로 연락드립니다.</p>
+ <p><strong>회비는 없어요. 연구소가 만든 걸 써 보시고, 짧은 후기면 충분합니다.</strong></p>
+ <p>개인회원이 되시면 AI로 해결하고 싶은 일을 요청하실 수 있고(매달 골라서 실제로 만들어 드립니다), 연구소가 만든 도구를 가장 먼저 써 보실 수 있으며, 요청이 어떻게 해결됐는지와 새 소식을 회원 뉴스레터로 받아 보실 수 있습니다.</p>
+ <p>기관협력 신청은 공동연구, 정책 자문, 행사 및 실무 협력을 위한 공식 접수 창구이며, 역시 무료입니다.</p>
  </div>
 
  <form id="membershipForm" action="https://script.google.com/macros/s/AKfycbx3PLg97kLpoxJXkUEVb4_wTDgXIaQJyVufdJzkNsMV3BJ51iTcpNvsnxhPNTo20oNYiQ/exec" method="GET" target="membershipHiddenFrame" onsubmit="return handleMembershipSubmit();">
@@ -1942,7 +1972,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <label for="memberType">신청 유형 *</label>
  <select id="memberType" name="member_type" required onchange="toggleMemberTypeFields()">
  <option value="">-- 신청 유형 선택 --</option>
- <option value="일반">회원 신청</option>
+ <option value="일반">개인회원 신청 (회비 없음)</option>
  <option value="기관">기관협력 신청</option>
  </select>
  </div>
@@ -2002,6 +2032,75 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- MEMBERSHIP 내용 끝 -->
  </div><!-- joinMember 끝 -->
+
+ <div id="joinRequest" class="join-panel">
+<!-- AI 해결 요청: 접수는 자문의뢰 시트로 (분야 'AI 해결 요청'으로 구분) -->
+<div id="airequest">
+ <div class="inner">
+ <div class="consult-wrap">
+ <div class="sec-hd">
+ <div class="sec-tag">AI Request</div>
+ <h2 class="sec-title">이것 좀 AI로 해결해 주세요</h2>
+ <p class="sec-desc">연구소가 만들어 드립니다. 회비는 없어요. 써 보시고 짧은 후기면 충분합니다.</p>
+ <div class="divider"></div>
+ </div>
+ <div class="cform">
+ <div class="consult-guide">
+ <p><strong>안내:</strong> AI로 해 보고 싶은데 어려운 일, 힘든 일, 해결하고 싶은 일을 알려 주세요. 매달 요청을 골라 실제로 만들어 드립니다.</p>
+ <p>여러 분께 도움이 되고 몇 주 안에 만들 수 있는 요청부터 고르며, 선정되면 이메일로 알려 드립니다. 접수 → 선정(매달 1~2건) → 제작(2~3주) → 전달·테스트 → 사례 공개 순서로 진행합니다.</p>
+ </div>
+ <form id="requestForm" action="https://script.google.com/macros/s/AKfycbyWYTwbbpqrERCxBoJAlvSXSOcK-zulL2HeZ1TuiTKjudNfkkj7w5GXb2rBwNuGdaF9Sw/exec" method="GET" target="requestHiddenFrame" onsubmit="return handleRequestSubmit();">
+ <div style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
+  <label>웹사이트 (입력하지 마세요)</label>
+  <input type="text" name="website" tabindex="-1" autocomplete="off">
+ </div>
+ <input type="hidden" name="topic" value="AI 해결 요청" />
+ <input type="hidden" id="requestOrgHidden" name="organization" value="" />
+ <input type="hidden" id="requestMessage" name="message" value="" />
+ <input type="hidden" name="source_page" value="https://jejuailab.com/#request" />
+ <div class="frow">
+ <div class="fgrp fcol2"><label for="rqWhat">1. 어떤 일인가요? *</label><input id="rqWhat" type="text" placeholder="예) 매달 거래처 주문서를 엑셀로 옮겨 적는 일" required /></div>
+ </div>
+ <div class="frow">
+ <div class="fgrp fcol2"><label for="rqNow">2. 지금은 어떻게 하고 계세요? *</label><textarea id="rqNow" placeholder="예) 카톡으로 받은 주문을 하나하나 보고 손으로 입력" required></textarea></div>
+ </div>
+ <div class="frow">
+ <div class="fgrp"><label for="rqFreq">3. 얼마나 자주 하세요? *</label>
+ <select id="rqFreq" required><option value="">-- 선택 --</option><option>매일</option><option>매주</option><option>매달</option><option>가끔</option></select></div>
+ <div class="fgrp"><label for="rqTime">4. 한 번 할 때 시간이 얼마나 걸리세요? *</label>
+ <select id="rqTime" required><option value="">-- 선택 --</option><option>10분 이내</option><option>30분 정도</option><option>1시간 이상</option><option>반나절 이상</option></select></div>
+ </div>
+ <div class="frow">
+ <div class="fgrp fcol2"><label for="rqWant">5. 어떻게 되면 좋겠어요? *</label><textarea id="rqWant" placeholder="예) 카톡 내용을 붙여 넣으면 엑셀 표가 자동으로 만들어졌으면" required></textarea></div>
+ </div>
+ <div class="frow">
+ <div class="fgrp fcol2"><label for="rqShare">6. 해결되면 사례로 소개해도 될까요? *</label>
+ <select id="rqShare" required><option value="">-- 선택 --</option><option value="소개 가능">네, 소개해도 돼요 (이름·가게 이름은 빼고)</option><option value="소개 불가">아니요, 저만 받을게요</option></select>
+ <div class="request-q-hint">가게나 업무 내용이 드러나는 요청은 '아니요'를 골라 주세요.</div></div>
+ </div>
+ <div class="frow">
+ <div class="fgrp"><label for="rqName">성명 *</label><input id="rqName" name="name" type="text" placeholder="성명" required /></div>
+ <div class="fgrp"><label for="rqPhone">연락처 *</label><input id="rqPhone" name="phone" type="tel" placeholder="010-0000-0000" required /></div>
+ </div>
+ <div class="frow">
+ <div class="fgrp"><label for="rqEmail">이메일 *</label><input id="rqEmail" name="email" type="email" placeholder="email@example.com" required /></div>
+ <div class="fgrp"><label for="rqJob">하시는 일 (선택)</label><input id="rqJob" type="text" placeholder="예: 음식점 운영, 공무원, 주부" /></div>
+ </div>
+ <div class="consent-group">
+ <label class="consent-row">
+ <input type="checkbox" id="requestPrivacyAgree" required />
+ <span><strong>[필수]</strong> 개인정보 수집·이용에 동의합니다. (수집 항목: 성명, 연락처, 이메일, 하시는 일, 요청 내용 · 수집 목적: AI 해결 요청 접수와 결과 안내 · 보유 기간: 요청 처리 완료 또는 삭제 요청 시까지)</span>
+ </label>
+ </div>
+ <button id="requestSubmitBtn" class="fsub" type="submit">요청서 보내기</button>
+ <p id="requestStatus" class="consult-status">필수 항목을 입력한 뒤 요청서 보내기 버튼을 눌러 주세요.</p>
+ </form>
+ <iframe name="requestHiddenFrame" title="request submission" style="display:none;"></iframe>
+ </div>
+ </div>
+ </div>
+</div>
+ </div><!-- joinRequest 끝 -->
 
  <div id="joinConsult" class="join-panel">
 <!-- CONSULT 내용 시작 -->
@@ -2527,6 +2626,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (hash && hashMap[hash]) {
       showPage(hashMap[hash]);
     }
+    // #request(AI 해결 요청), #tools(연구소가 만든 도구)는 함수가 모두 정의된 뒤에 엽니다
+    if (hash === '#request' || hash === '#tools') {
+      window.addEventListener('DOMContentLoaded', function () { hash === '#request' ? openAIRequest() : openTools(); });
+    }
   })();
 
   function toggleMobileMenu() {
@@ -2556,7 +2659,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     document.querySelectorAll('.join-tab').forEach(function(b) { b.classList.remove('active'); });
     document.querySelectorAll('.join-panel').forEach(function(p) { p.classList.remove('active'); });
     btn.classList.add('active');
-    var panelId = tab === 'member' ? 'joinMember' : ((tab === 'consult' || tab === 'lecture') ? 'joinConsult' : 'joinProject');
+    var panelId = tab === 'member' ? 'joinMember' : (tab === 'request' ? 'joinRequest' : ((tab === 'consult' || tab === 'lecture') ? 'joinConsult' : 'joinProject'));
     var panel = document.getElementById(panelId);
     if (panel) panel.classList.add('active');
     // 강의·진단 신청은 자문의뢰 양식을 그대로 쓰고 분야만 미리 골라 둡니다
@@ -2591,6 +2694,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     set('consultStatus', t.status);
     var m = document.getElementById('consultMessage'); if (m) m.placeholder = t.ph;
     var src = document.getElementById('consultSource'); if (src) src.value = t.src;
+  }
+
+  // 도구 카드·체크업 결과 화면의 요청 버튼 → 문의·신청의 AI 해결 요청 탭
+  function openAIRequest() {
+    showPage('join');
+    var btn = document.getElementById('requestJoinTab');
+    if (btn) switchJoinTab('request', btn);
+  }
+  function openTools() {
+    showPage('research');
+    var btn = document.querySelector('.subtab[data-target="tools"]');
+    if (btn) switchTab(btn);
   }
 
   // 교육·리터러시 메뉴의 신청 버튼 → 문의·신청의 강의·진단 탭으로 이동
@@ -3814,6 +3929,30 @@ function handleConsultSubmit() {
   return true;
 }
 
+let requestSubmitting = false;
+
+function handleRequestSubmit() {
+  const form = document.getElementById('requestForm');
+  if (!form.reportValidity()) return false;
+  const v = (id) => (document.getElementById(id).value || '').trim();
+  document.getElementById('requestOrgHidden').value = v('rqJob') || '개인';
+  document.getElementById('requestMessage').value = [
+    '[AI 해결 요청]',
+    '1. 어떤 일: ' + v('rqWhat'),
+    '2. 지금 방식: ' + v('rqNow'),
+    '3. 빈도: ' + v('rqFreq'),
+    '4. 1회 소요: ' + v('rqTime'),
+    '5. 바라는 모습: ' + v('rqWant'),
+    '6. 사례 소개: ' + v('rqShare')
+  ].join('\n');
+  requestSubmitting = true;
+  const statusEl = document.getElementById('requestStatus');
+  const btn = document.getElementById('requestSubmitBtn');
+  if (statusEl) statusEl.textContent = '접수 중입니다... 잠시만 기다려 주세요.';
+  if (btn) { btn.disabled = true; btn.style.opacity = '0.7'; btn.textContent = '접수 중...'; }
+  return true;
+}
+
 let projectSubmitting = false;
 
 function handleProjectSubmit() {
@@ -3969,6 +4108,19 @@ window.addEventListener('DOMContentLoaded', function () {
       submitBtn.textContent = window.CONSULT_MODE === 'lecture' ? '강의·진단 신청하기' : '자문 신청하기';
     }
   });
+
+  const requestIframe = document.querySelector('iframe[name="requestHiddenFrame"]');
+  if (requestIframe) {
+    requestIframe.addEventListener('load', function () {
+      if (!requestSubmitting) return;
+      requestSubmitting = false;
+      document.getElementById('requestForm').reset();
+      const st = document.getElementById('requestStatus');
+      if (st) { st.textContent = '✅ 요청서가 접수되었습니다. 선정되면 이메일로 알려 드릴게요. 고맙습니다.'; st.style.color = '#008B8B'; }
+      const b = document.getElementById('requestSubmitBtn');
+      if (b) { b.disabled = false; b.style.opacity = '1'; b.textContent = '요청서 보내기'; }
+    });
+  }
 
   const projectIframe = document.querySelector('iframe[name="projectHiddenFrame"]');
   const projectForm = document.getElementById('projectForm');

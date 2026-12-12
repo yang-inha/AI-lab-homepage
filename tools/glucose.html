@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>혈당 기록 체험판</title>
+<meta name="claude:search" content="혈당 수치를 날짜와 시간대별로 적고 그래프로 보는 간단한 기록 도구의 체험판입니다. 날짜, 시간대, 혈당, 먹은 것, 메모를 입력하고 고치거나 지울 수 있습니다. 큰 글씨와 단순한 화면으로 어르신도 쓰기 쉽게 만든 건강 일지, 혈당 수첩 형태입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf6,#1b1312);--card:light-dark(#ffffff,#271c1a);--ink:light-dark(#2a1d1b,#f6ece8);--sub:light-dark(#6f5e5a,#c3b1ac);--line:light-dark(#efe2dc,#3d2d2a);--acc:light-dark(#c8372d,#ff7a6e);--acc-soft:light-dark(#fde8e4,#3a201d);--blue:light-dark(#2f6db5,#7fb2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:16px 16px 48px}
+h1,h2{margin:0;line-height:1.15}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header{background:var(--acc);color:#fff;border-radius:22px;padding:22px 20px;margin-top:4px}
+header h1{font-size:clamp(32px,8vw,44px);font-weight:800}
+header p{margin:6px 0 0;font-size:16px;opacity:.95}
+.demo{display:inline-block;margin-top:12px;background:rgba(255,255,255,.2);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:700}
+</style>
+<header>
+  <h1>혈당 기록</h1>
+  <p>재고 나서 바로 적고, 일주일 흐름을 한눈에 봐요.</p>
+  <span class="demo">체험판 · 예시 기록이 들어 있어요</span>
+</header>
+
+<style>
+#form h2{font-size:22px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input[type=date],input[type=text],input[type=number]{width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:18px}
+input:focus{border-color:var(--acc);outline:none}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.chips button{min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-weight:500}
+.chips button.on{border-color:var(--acc);background:var(--acc-soft);color:var(--acc);font-weight:800}
+.val{display:flex;align-items:center;gap:10px}
+.val input{font-size:28px;font-weight:800;text-align:center}
+.val span{font-weight:700;color:var(--sub);flex:none}
+.row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{flex:1 1 160px;min-height:56px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:800;font-size:19px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.msg{min-height:1.6em;margin-top:8px;font-weight:700;color:var(--acc)}
+</style>
+<section class="card" id="form">
+  <h2 id="formTitle">새 기록 적기</h2>
+  <label for="fDate">날짜</label>
+  <input type="date" id="fDate">
+  <label>언제 쟀나요?</label>
+  <div class="chips" id="fPeriod"></div>
+  <label for="fValue">혈당</label>
+  <div class="val"><input type="number" id="fValue" inputmode="numeric" min="20" max="600" placeholder="예: 112"><span>mg/dL</span></div>
+  <label for="fFood">먹은 것</label>
+  <input type="text" id="fFood" placeholder="예: 잡곡밥, 된장국">
+  <label for="fNote">메모</label>
+  <input type="text" id="fNote" placeholder="예: 산책 30분">
+  <div class="row">
+    <button class="btn" id="saveBtn" disabled>저장하기</button>
+    <button class="btn ghost" id="cancelBtn" hidden>고치기 취소</button>
+  </div>
+  <div class="msg" id="msg" role="status"></div>
+</section>
+
+<style>
+#chartCard h2{font-size:22px}
+#chartCard p{margin:4px 0 0;color:var(--sub);font-size:15px}
+#chart{width:100%;height:240px;display:block;margin-top:10px}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--sub);margin-top:6px}
+.key b{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+</style>
+<section class="card" id="chartCard">
+  <h2>최근 7일 흐름</h2>
+  <p id="chartNote"></p>
+  <svg id="chart" role="img" aria-label="최근 7일 혈당 그래프"></svg>
+  <div class="key"><span><b style="background:var(--blue)"></b>공복·식전</span><span><b style="background:var(--acc)"></b>식후·자기 전</span></div>
+</section>
+
+<style>
+#listCard h2{font-size:22px}
+.day{margin-top:16px}
+.day h3{font-size:16px;color:var(--sub);margin:0 0 6px;font-weight:700}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.num{font-size:26px;font-weight:800;min-width:3.2em;text-align:right}
+.meta b{display:block;font-size:16px}
+.meta span{font-size:15px;color:var(--sub)}
+.acts{display:flex;gap:6px}
+.acts button{min-height:44px;min-width:56px;border:2px solid var(--line);border-radius:10px;background:transparent;font-size:15px;font-weight:700}
+.acts .del.sure{background:var(--acc);border-color:var(--acc);color:#fff}
+.empty{color:var(--sub);margin-top:12px}
+</style>
+<section class="card" id="listCard">
+  <h2>지난 기록</h2>
+  <div id="list"></div>
+</section>
+
+<style>
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tools button{flex:1 1 200px;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-weight:700;font-size:16px}
+.note{font-size:15px;color:var(--sub);margin-top:18px;line-height:1.7}
+.note b{color:var(--ink)}
+footer{margin-top:24px;text-align:center;font-weight:800}
+</style>
+<div class="tools">
+  <button id="clearBtn">예시 기록 모두 지우기</button>
+  <button id="seedBtn">예시 기록 다시 넣기</button>
+</div>
+<p class="note"><b>기록은 이 기기(폰·컴퓨터)에만 저장돼요.</b> 연구소를 포함해 누구에게도 보내지 않아요. 브라우저 기록을 지우면 함께 지워질 수 있어요.<br><b>참고용 기록 도구예요.</b> 진료나 처방을 대신하지 않아요. 수치가 걱정되면 담당 의사와 상의해 주세요.</p>
+<footer><a href="https://jejuailab.com/#tools" style="color:inherit">사단법인 AI융합연구소</a></footer>
+
+</main>
+<script>
+{
+const KEY = 'glucose-demo-v1';
+const PERIODS = ['공복(아침 전)', '아침 식후', '점심 식전', '점심 식후', '저녁 식전', '저녁 식후', '자기 전'];
+const PRE = new Set(['공복(아침 전)', '점심 식전', '저녁 식전']);
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function daysAgo(n) { const d = new Date(); d.setDate(d.getDate() - n); return ymd(d); }
+function label(s) { const [y, m, d] = s.split('-').map(Number); const w = '일월화수목금토'[new Date(y, m - 1, d).getDay()]; return `${m}월 ${d}일 (${w})`; }
+
+function sample() {
+  const rows = [
+    [6, '공복(아침 전)', 118, '', ''], [6, '저녁 식후', 162, '잡곡밥, 갈치조림', ''],
+    [5, '공복(아침 전)', 124, '', '잠을 설침'], [5, '점심 식후', 171, '국수', ''],
+    [4, '공복(아침 전)', 112, '', ''], [4, '저녁 식후', 149, '잡곡밥, 된장국', '산책 30분'],
+    [3, '공복(아침 전)', 109, '', ''], [3, '점심 식후', 156, '김밥', ''],
+    [2, '공복(아침 전)', 115, '', ''], [2, '저녁 식후', 144, '현미밥, 생선구이', '산책 30분'],
+    [1, '공복(아침 전)', 106, '', ''], [1, '점심 식후', 158, '떡 조금', ''],
+    [0, '공복(아침 전)', 111, '', ''],
+  ];
+  return rows.map((r, i) => ({ id: 's' + i, date: daysAgo(r[0]), period: r[1], value: r[2], food: r[3], note: r[4] }));
+}
+function load() {
+  try { const v = localStorage.getItem(KEY); if (v) return JSON.parse(v); } catch (e) {}
+  return null;
+}
+function store() { try { localStorage.setItem(KEY, JSON.stringify(entries)); } catch (e) {} }
+
+let entries = load() || sample();
+let period = PERIODS[0], editing = null, sureId = null;
+
+$('fPeriod').innerHTML = PERIODS.map((p) => `<button type="button" data-p="${esc(p)}">${esc(p)}</button>`).join('');
+function paintPeriod() { document.querySelectorAll('#fPeriod button').forEach((b) => b.classList.toggle('on', b.dataset.p === period)); }
+$('fPeriod').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { period = b.dataset.p; paintPeriod(); } });
+
+function checkForm() { const v = Number($('fValue').value); $('saveBtn').disabled = !($('fDate').value && v >= 20 && v <= 600); }
+['fDate', 'fValue'].forEach((id) => $(id).addEventListener('input', checkForm));
+
+function resetForm() {
+  editing = null; period = PERIODS[0]; paintPeriod(); $('fDate').value = ymd(new Date()); $('fValue').value = ''; $('fFood').value = ''; $('fNote').value = '';
+  $('formTitle').textContent = '새 기록 적기'; $('saveBtn').textContent = '저장하기'; $('cancelBtn').hidden = true; checkForm();
+}
+function flash(t) { $('msg').textContent = t; clearTimeout(flash.t); flash.t = setTimeout(() => { $('msg').textContent = ''; }, 2500); }
+
+$('saveBtn').addEventListener('click', () => {
+  const e = { date: $('fDate').value, period, value: Number($('fValue').value), food: $('fFood').value.trim(), note: $('fNote').value.trim() };
+  if (editing) { Object.assign(entries.find((x) => x.id === editing), e); flash('고쳤어요.'); }
+  else { entries.push({ id: String(Date.now()), ...e }); flash('저장했어요.'); }
+  store(); resetForm(); render();
+});
+$('cancelBtn').addEventListener('click', () => { resetForm(); });
+
+$('list').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button'); if (!b) return;
+  const id = b.dataset.id, x = entries.find((y) => y.id === id); if (!x) return;
+  if (b.classList.contains('edit')) {
+    editing = id; $('fDate').value = x.date; period = x.period; paintPeriod(); $('fValue').value = x.value; $('fFood').value = x.food; $('fNote').value = x.note;
+    $('formTitle').textContent = '기록 고치기'; $('saveBtn').textContent = '고친 내용 저장'; $('cancelBtn').hidden = false; checkForm();
+    $('form').scrollIntoView({ behavior: 'smooth' });
+  } else if (sureId === id) {
+    entries = entries.filter((y) => y.id !== id); sureId = null; store(); render(); flash('지웠어요.');
+  } else { sureId = id; render(); }
+});
+
+$('clearBtn').addEventListener('click', () => { entries = []; store(); resetForm(); render(); flash('모두 지웠어요. 이제 직접 적어 보세요.'); });
+$('seedBtn').addEventListener('click', () => { entries = sample(); store(); resetForm(); render(); flash('예시 기록을 다시 넣었어요.'); });
+
+function render() {
+  const sorted = entries.slice().sort((a, b) => (b.date + PERIODS.indexOf(b.period)).localeCompare(a.date + PERIODS.indexOf(a.period)));
+  if (!sorted.length) { $('list').innerHTML = '<p class="empty">아직 기록이 없어요. 위에서 첫 기록을 적어 보세요.</p>'; }
+  else {
+    const days = [...new Set(sorted.map((x) => x.date))];
+    $('list').innerHTML = days.map((d) => `<div class="day"><h3>${esc(label(d))}</h3>${sorted.filter((x) => x.date === d).map((x) => `
+      <div class="item"><div class="num">${esc(x.value)}</div>
+      <div class="meta"><b>${esc(x.period)}</b><span>${esc([x.food, x.note].filter(Boolean).join(' · '))}</span></div>
+      <div class="acts"><button class="edit" data-id="${esc(x.id)}">고치기</button><button class="del${sureId === x.id ? ' sure' : ''}" data-id="${esc(x.id)}">${sureId === x.id ? '정말 지우기' : '지우기'}</button></div></div>`).join('')}</div>`).join('');
+  }
+  draw();
+}
+
+const svg = $('chart');
+function draw() {
+  const W = svg.clientWidth || 600, H = 240, L = 40, R = 12, T = 12, B = 30;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const days = [...Array(7)].map((_, i) => daysAgo(6 - i));
+  const pts = entries.filter((x) => days.includes(x.date));
+  $('chartNote').textContent = pts.length ? `최근 7일 동안 ${pts.length}번 쟀어요.` : '최근 7일 기록이 없어요.';
+  const vals = pts.map((x) => x.value);
+  const lo = Math.min(80, ...vals), hi = Math.max(200, ...vals);
+  const yy = (v) => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  const xx = (d) => L + (W - L - R) * (days.indexOf(d) + 0.5) / 7;
+  const css = getComputedStyle(document.documentElement);
+  const line = css.getPropertyValue('--line'), sub = css.getPropertyValue('--sub');
+  let g = '';
+  const step = hi - lo > 200 ? 100 : 50;
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${yy(v)}" y2="${yy(v)}" stroke="${line}"/><text x="${L - 6}" y="${yy(v) + 4}" text-anchor="end" font-size="12" fill="${sub}">${v}</text>`;
+  days.forEach((d) => { const [, m, dd] = d.split('-').map(Number); g += `<text x="${xx(d)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="${sub}">${m}/${dd}</text>`; });
+  const series = (pre, color) => {
+    const s = pts.filter((x) => PRE.has(x.period) === pre).sort((a, b) => a.date.localeCompare(b.date));
+    let out = '';
+    if (s.length > 1) out += `<polyline fill="none" stroke="${color}" stroke-width="2.5" points="${s.map((x) => xx(x.date) + ',' + yy(x.value)).join(' ')}"/>`;
+    out += s.map((x) => `<circle cx="${xx(x.date)}" cy="${yy(x.value)}" r="5" fill="${color}"><title>${esc(label(x.date))} ${esc(x.period)} ${esc(x.value)}</title></circle>`).join('');
+    return out;
+  };
+  g += series(true, 'var(--blue)') + series(false, 'var(--acc)');
+  svg.innerHTML = g;
+}
+const ro = new ResizeObserver(draw); ro.observe(svg);
+
+paintPeriod(); resetForm(); render();
+}
+</script>
+</body>
+</html>
