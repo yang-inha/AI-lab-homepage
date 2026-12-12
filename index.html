@@ -1188,6 +1188,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <li><a onclick="showPage('intro')">연구소 소개</a></li>
  <li><a onclick="showPage('research')">사업분야</a></li>
  <li><a onclick="showPage('edu')">교육·리터러시</a></li>
+ <li><a onclick="showPage('tools')">AI 도구</a></li>
  <li><a onclick="showPage('archive')">자료실</a></li>
  <li><a onclick="showPage('newsletter')">주간브리핑</a></li>
  <li><a onclick="showPage('media')">미디어룸</a></li>
@@ -1427,9 +1428,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- SPA: 사업분야 (주요서비스 + 연구소가 만든 도구 + 실적 + 인력구성) -->
 <div id="page-research" class="spa-page">
-<div class="subtabs" data-panels="services,tools,rnd,team">
+<div class="subtabs" data-panels="services,rnd,team">
  <button class="subtab active" data-target="services" onclick="switchTab(this)">주요서비스</button>
- <button class="subtab" data-target="tools" onclick="switchTab(this)">연구소가 만든 도구</button>
  <button class="subtab" data-target="rnd" onclick="switchTab(this)">주요 연구 및 기술개발 실적</button>
  <button class="subtab" data-target="team" onclick="switchTab(this)">분야별 전문인력 구성</button>
 </div>
@@ -1512,57 +1512,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <span class="stag">연구소 자체 방법론</span>
  </div>
  </div>
- </div>
- </div>
-</section>
-
-<!-- 연구소가 만든 도구 -->
-<section id="tools" class="subtab-panel">
- <div class="inner">
- <div class="sec-hd">
- <div class="sec-tag">Our Tools</div>
- <h2 class="sec-title">연구소가 만든 도구</h2>
- <p class="sec-desc">연구소가 먼저 가족과 일터의 불편을 AI로 풀어 본 도구입니다. 누구나 무료로 써 보실 수 있어요.</p>
- <div class="divider"></div>
- </div>
- <div class="svc-grid">
- <div class="svc-card tool-card">
- <div class="svc-icon">🧭</div>
- <h3>AI활용 체크업</h3>
- <p>'생각하는 나'와 '행동하는 나'를 나란히 비춰 보는 진단입니다. 질문에 답하고 AI와 짧은 일 3가지를 직접 해 보면, 나의 AI 활용 스타일과 다음에 해 볼 한 가지를 알려 드려요. 10분 안팎, 이름은 묻지 않아요.</p>
- <div class="svc-tags">
- <span class="stag">소상공인</span>
- <span class="stag">공공·비영리</span>
- <span class="stag">특허 출원</span>
- </div>
- <a class="tool-link" href="https://think-act.jejuailab.com" target="_blank" rel="noopener">직접 해 보기 →</a>
- </div>
- <div class="svc-card tool-card">
- <div class="svc-icon">🎹</div>
- <h3>악보로 MR 만들기</h3>
- <p>PDF 악보를 올리면 피아노 반주 음원(MR)으로 만들어 줍니다. 노래 연습할 반주가 없어서 아쉬웠던 가족의 부탁으로 만들었어요.</p>
- <div class="svc-tags">
- <span class="stag">생활</span>
- <span class="stag">음악</span>
- </div>
- <p class="tool-note">본인이 쓸 권리가 있는 악보만 올려 주세요. 만든 음원은 개인 연습용으로 써 주세요. 한동안 아무도 안 쓰면 잠들어 있어서, 처음 열 때 1분쯤 기다려 주세요.</p>
- <a class="tool-link" href="https://huggingface.co/spaces/inha71/piano-mr-maker" target="_blank" rel="noopener">직접 해 보기 →</a>
- </div>
- <div class="svc-card tool-card">
- <div class="svc-icon">🩸</div>
- <h3>혈당 기록</h3>
- <p>재고 나서 바로 적고, 일주일 흐름을 그래프로 한눈에 봅니다. 가족의 혈당 관리를 돕기 위해 만들었어요. 큰 글씨와 단순한 화면이라 어르신도 쓰기 쉽고, 폰 홈 화면에 추가하면 앱처럼 쓸 수 있어요.</p>
- <div class="svc-tags">
- <span class="stag">생활</span>
- <span class="stag">건강 기록</span>
- </div>
- <p class="tool-note">처음엔 예시 기록이 들어 있어요. 기록은 쓰시는 기기에만 저장되고 연구소로 보내지 않아요. 참고용 기록 도구이며 진료를 대신하지 않습니다.</p>
- <a class="tool-link" href="tools/glucose.html" target="_blank" rel="noopener">써 보기 →</a>
- </div>
- </div>
- <div class="tool-cta">
- <p><strong>이런 도구, 내 일에도 있었으면 좋겠다면?</strong> AI로 해 보고 싶은데 어려운 일, 힘든 일, 해결하고 싶은 일을 알려 주세요. 연구소가 골라서 AI로 해결해 드립니다.</p>
- <a class="btn-p" style="cursor:pointer;" onclick="openAIRequest()">AI 해결 요청하기</a>
  </div>
  </div>
 </section>
@@ -1681,6 +1630,61 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <!-- SPA: 자료실 -->
+<!-- SPA: AI 도구 (연구소가 만든 도구) -->
+<div id="page-tools" class="spa-page">
+<!-- 연구소가 만든 도구 -->
+<section id="tools" class="subtab-panel active">
+ <div class="inner">
+ <div class="sec-hd">
+ <div class="sec-tag">Our Tools</div>
+ <h2 class="sec-title">연구소가 만든 도구</h2>
+ <p class="sec-desc">연구소가 먼저 가족과 일터의 불편을 AI로 풀어 본 도구입니다. 누구나 무료로 써 보실 수 있어요.</p>
+ <div class="divider"></div>
+ </div>
+ <div class="svc-grid">
+ <div class="svc-card tool-card">
+ <div class="svc-icon">🧭</div>
+ <h3>AI활용 체크업</h3>
+ <p>'생각하는 나'와 '행동하는 나'를 나란히 비춰 보는 진단입니다. 질문에 답하고 AI와 짧은 일 3가지를 직접 해 보면, 나의 AI 활용 스타일과 다음에 해 볼 한 가지를 알려 드려요. 10분 안팎, 이름은 묻지 않아요.</p>
+ <div class="svc-tags">
+ <span class="stag">소상공인</span>
+ <span class="stag">공공·비영리</span>
+ <span class="stag">특허 출원</span>
+ </div>
+ <a class="tool-link" href="https://think-act.jejuailab.com" target="_blank" rel="noopener">직접 해 보기 →</a>
+ </div>
+ <div class="svc-card tool-card">
+ <div class="svc-icon">🎹</div>
+ <h3>악보로 MR 만들기</h3>
+ <p>PDF 악보를 올리면 피아노 반주 음원(MR)으로 만들어 줍니다. 노래 연습할 반주가 없어서 아쉬웠던 가족의 부탁으로 만들었어요.</p>
+ <div class="svc-tags">
+ <span class="stag">생활</span>
+ <span class="stag">음악</span>
+ </div>
+ <p class="tool-note">본인이 쓸 권리가 있는 악보만 올려 주세요. 만든 음원은 개인 연습용으로 써 주세요. 한동안 아무도 안 쓰면 잠들어 있어서, 처음 열 때 1분쯤 기다려 주세요.</p>
+ <a class="tool-link" href="https://huggingface.co/spaces/inha71/piano-mr-maker" target="_blank" rel="noopener">직접 해 보기 →</a>
+ </div>
+ <div class="svc-card tool-card">
+ <div class="svc-icon">🩸</div>
+ <h3>혈당 기록</h3>
+ <p>재고 나서 바로 적고, 일주일 흐름을 그래프로 한눈에 봅니다. 가족의 혈당 관리를 돕기 위해 만들었어요. 큰 글씨와 단순한 화면이라 어르신도 쓰기 쉽고, 폰 홈 화면에 추가하면 앱처럼 쓸 수 있어요.</p>
+ <div class="svc-tags">
+ <span class="stag">생활</span>
+ <span class="stag">건강 기록</span>
+ </div>
+ <p class="tool-note">처음엔 예시 기록이 들어 있어요. 기록은 쓰시는 기기에만 저장되고 연구소로 보내지 않아요. 참고용 기록 도구이며 진료를 대신하지 않습니다.</p>
+ <a class="tool-link" href="tools/glucose.html" target="_blank" rel="noopener">써 보기 →</a>
+ </div>
+ </div>
+ <div class="tool-cta">
+ <p><strong>이런 도구, 내 일에도 있었으면 좋겠다면?</strong> AI로 해 보고 싶은데 어려운 일, 힘든 일, 해결하고 싶은 일을 알려 주세요. 연구소가 골라서 AI로 해결해 드립니다.</p>
+ <a class="btn-p" style="cursor:pointer;" onclick="openAIRequest()">AI 해결 요청하기</a>
+ </div>
+ </div>
+</section>
+
+</div>
+
 <!-- SPA: 교육·리터러시 (관점·진단 + 교육 과정 + 강의 기록) -->
 <div id="page-edu" class="spa-page">
 <div class="subtabs" data-panels="lit-intro,lit-course,lit-record">
@@ -2268,6 +2272,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <li><a onclick="showPage('intro')" style="cursor:pointer;">연구소 소개</a></li>
  <li><a onclick="showPage('research')" style="cursor:pointer;">사업분야</a></li>
  <li><a onclick="showPage('edu')" style="cursor:pointer;">교육·리터러시</a></li>
+ <li><a onclick="showPage('tools')" style="cursor:pointer;">AI 도구</a></li>
  <li><a onclick="showPage('archive')" style="cursor:pointer;">자료실</a></li>
  <li><a onclick="showPage('newsletter')" style="cursor:pointer;">주간브리핑</a></li>
  <li><a onclick="showPage('media')" style="cursor:pointer;">미디어룸</a></li>
@@ -2616,6 +2621,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       '#business': 'research',
       '#edu': 'edu',
       '#literacy': 'edu',
+      '#tools': 'tools',
       '#archive': 'archive',
       '#newsletter': 'newsletter',
       '#media': 'media',
@@ -2626,9 +2632,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (hash && hashMap[hash]) {
       showPage(hashMap[hash]);
     }
-    // #request(AI 해결 요청), #tools(연구소가 만든 도구)는 함수가 모두 정의된 뒤에 엽니다
-    if (hash === '#request' || hash === '#tools') {
-      window.addEventListener('DOMContentLoaded', function () { hash === '#request' ? openAIRequest() : openTools(); });
+    // #request(AI 해결 요청)는 함수가 모두 정의된 뒤에 엽니다
+    if (hash === '#request') {
+      window.addEventListener('DOMContentLoaded', function () { openAIRequest(); });
     }
   })();
 
@@ -2702,11 +2708,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var btn = document.getElementById('requestJoinTab');
     if (btn) switchJoinTab('request', btn);
   }
-  function openTools() {
-    showPage('research');
-    var btn = document.querySelector('.subtab[data-target="tools"]');
-    if (btn) switchTab(btn);
-  }
+  function openTools() { showPage('tools'); }
 
   // 교육·리터러시 메뉴의 신청 버튼 → 문의·신청의 강의·진단 탭으로 이동
   function openLectureRequest() {
