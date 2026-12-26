@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>평가 반응형 설문조사·분석 시스템 | AI융합연구소</title>
+<meta name="description" content="좋았다는 분께는 좋았던 이유를, 아쉬웠다는 분께는 아쉬운 이유를 묻는 모바일 설문 시스템입니다. 사단법인 AI융합연구소가 현장 조사에 직접 쓰고 있습니다.">
+<meta property="og:title" content="평가 반응형 설문조사·분석 시스템">
+<meta property="og:description" content="답에 따라 다음 질문이 달라지는 현장 설문. 직접 눌러 보세요.">
+<meta property="og:image" content="https://jejuailab.com/og-image.png">
+<meta property="og:url" content="https://jejuailab.com/tools/survey.html">
+<link rel="canonical" href="https://jejuailab.com/tools/survey.html">
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap">
+<style>
+/* 연구소 홈페이지 색: 현무암, 제주 바다, 감귤 (제주 AI 추천 현황판과 같은 규칙) */
+:root{color-scheme:light;--rock:#1C1F1D;--sea:#0F6E5C;--tan:#E8792F;--pale:#FBE7D8;--ink:#2B2B26;--mute:#5d5f59;--line:#d9dad5;--soft:#f4f4f1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.75 "Noto Sans KR","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+.band{padding:clamp(40px,6vw,72px) max(5vw,18px)}.in{max-width:1000px;margin:auto}
+h1,h2{font-family:"Noto Serif KR",serif;font-weight:700;line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,46px);margin:0 0 20px}h2{font-size:clamp(24px,3.4vw,32px);margin:0 0 12px}
+h3{font-size:19px;line-height:1.5;margin:0 0 8px}p{margin:0 0 14px;max-width:44em}
+ul,ol{margin:0;padding:0;list-style:none}.note{font-size:15px;color:var(--mute)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--tan);outline-offset:3px}
+.top{background:var(--rock);color:#fff;padding-top:22px}.top p{color:#dfe2dd}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;font-size:15px;margin-bottom:clamp(28px,5vw,52px)}.top nav a{color:#fff;padding:8px 0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:36px 56px;align-items:start}
+.demo{background:#fff;color:var(--ink);border-radius:10px;padding:22px}
+.demo button{font:inherit;cursor:pointer;color:var(--ink)}
+.topic{display:flex;gap:6px;margin-bottom:18px}.topic button{flex:1;font-size:15px;padding:9px 4px;border:0;border-bottom:3px solid var(--line);background:none}.topic [aria-pressed=true]{border-color:var(--tan);font-weight:700}
+.top .demo .q{color:var(--ink);font-weight:700;margin:0 0 10px;line-height:1.5}
+.opts{display:grid;gap:6px}.opts button{min-height:44px;text-align:left;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:16px;line-height:1.4}
+.opts [aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.follow{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}.top .demo .note{color:var(--mute);margin:12px 0 0}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.steps li{display:grid;grid-template-columns:7em minmax(0,1fr) 9em;gap:6px 28px;padding:20px 0;border-top:1px solid var(--line)}.steps p{margin:0}.steps b{font-size:19px}.who{text-align:right;font-weight:700;color:var(--sea)}.who.r{color:#a34a0d}
+@media(max-width:680px){.steps li{grid-template-columns:1fr auto}.steps p{grid-column:1/-1;grid-row:2}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin-top:20px}@media(max-width:680px){.two{grid-template-columns:1fr}}
+.m li{padding:7px 0 7px 1.1em;text-indent:-1.1em}.m li::before{content:"·";display:inline-block;width:1.1em;text-indent:0}
+.end{background:var(--sea);color:#fff}.btn{display:inline-block;background:#fff;color:var(--rock);font-weight:700;padding:12px 22px;text-decoration:none;border-radius:6px}
+footer{background:var(--rock);color:#dfe2dd;font-size:15px;padding:26px max(5vw,18px)}footer a{color:#fff}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+<nav><a href="https://jejuailab.com/">사단법인 AI융합연구소</a><span>평가 반응형 설문조사·분석 시스템</span></nav>
+<div class="hero">
+<div><h1>좋았다는 분께는 좋았던 이유를, 아쉬웠다는 분께는 아쉬운 이유를 묻습니다.</h1>
+<p>"아쉬웠다"고 답한 분께 "무엇이 좋았나요?"라고 물으면 답할 말이 없습니다. AI융합연구소가 자체 개발한 <b>평가 반응형 설문조사·분석 시스템</b>은 앞의 답을 듣고 다음 질문을 바꾸고, 그 이유를 평가별로 나누어 분석합니다.</p>
+<p>예시 화면에서 답을 하나 눌러 보세요. 답을 바꾸면 이유를 묻는 질문도 바뀝니다.</p></div>
+<div class="demo" aria-label="설문 체험">
+<div class="topic" id="topic" role="group" aria-label="조사 주제"></div>
+<p class="q" id="q1"></p><div class="opts" id="o1" role="group" aria-labelledby="q1"></div>
+<div class="follow" id="follow" aria-live="polite" hidden><p class="q" id="q2"></p><div class="opts" id="o2" role="group" aria-labelledby="q2"></div></div>
+<p class="note">체험용 예시입니다. 누른 답은 저장하거나 보내지 않습니다.</p>
+</div></div></div></header>
+
+<section class="band" style="background:var(--pale)"><div class="in">
+<h2>묻는 방식이 다르니, 읽을 수 있는 것도 다릅니다</h2>
+<div class="two"><div><h3>평가에 맞춰 묻습니다</h3><p>좋았다, 보통이었다, 아쉬웠다. 세 갈래로 나누어 각자의 경험에 맞는 이유를 묻습니다. 보통이라고 답한 분의 이야기도 놓치지 않습니다.</p></div>
+<div><h3>평가별로 나누어 분석합니다</h3><p>좋았던 이유는 지키고 키울 점으로, 보통인 이유는 달라질 여지로, 아쉬운 이유는 고칠 점을 찾는 단서로 읽습니다. 점수만으로는 보이지 않는 다음 할 일이 드러납니다.</p></div></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>질문을 짜는 일과 해석하는 일은 사람이 합니다</h2>
+<p>현장에서 사람을 만나는 일도 사람이 합니다. 받아 적기와 세기는 시스템이 맡습니다.</p>
+<ol class="steps">
+<li><b>설계</b><p>무엇을 알고 싶은지 정하고 문항을 만듭니다. 평가에 따라 갈라질 질문도 이때 정합니다.</p><span class="who r">연구자</span></li>
+<li><b>현장</b><p>조사요원이 현장에서 취지를 설명하고 참여를 돕습니다. 응답자는 QR코드를 찍어 자기 휴대전화로 바로 답합니다. 앱 설치도 로그인도 없습니다.</p><span class="who">조사요원·시스템</span></li>
+<li><b>정리</b><p>응답이 들어오는 대로 집단별 인원을 확인할 수 있어, 모자란 집단은 바로 추가 조사를 할 수 있습니다. 응답 원문은 그대로 보관하고, 엑셀로 내려받습니다.</p><span class="who">시스템</span></li>
+<li><b>해석</b><p>내려받은 원자료를 AI와 함께 깊이 분석해 보고서로 정리합니다. 숫자를 원자료와 맞춰 보고 결론을 내리는 일은 연구자가 맡습니다.</p><span class="who r">연구자</span></li>
+</ol></div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+<h2>종이 설문의 수고를 덜어냅니다</h2>
+<p>현장에서 답을 받는 일은 쉽지 않습니다. 조사요원의 노력과 참여해 주신 분께 드리는 작은 답례는 여전히 필요합니다. 대신 그다음의 수고가 줄어듭니다.</p>
+<div class="two">
+<div><h3>옮겨 적지 않습니다</h3><p>종이를 걷어 한 장씩 입력하는 과정이 없습니다. 답하는 순간 자료가 되니 시간이 줄고, 옮기다 생기는 실수도 없습니다.</p></div>
+<div><h3>개인정보 걱정을 덜었습니다</h3><p>이름과 연락처를 묻지 않습니다. 본인 휴대전화로 답해 바로 제출하므로, 적은 내용이 종이로 남아 돌아다니지 않습니다.</p></div>
+</div></div></section>
+
+<section class="band" style="background:var(--soft)"><div class="in">
+<h2>첫 현장은 전통시장이었습니다</h2>
+<p>급하게 들어온 조사 의뢰가 시작이었습니다. 한 번 쓰고 버릴 설문지 대신 다음 조사에도 쓸 수 있는 시스템을 만들기로 했고, 2026년 12월 전통시장 방문객 조사에 처음 썼습니다. 조사요원이 시장에 나가 방문객을 직접 만났고, 참여해 주신 분들께는 사은품을 드렸습니다. 모인 응답은 분석보고서로 정리했습니다.</p>
+<div class="two"><div><h3>문항을 바꾸면 이런 조사에 쓸 수 있습니다</h3><ul class="m">
+<li>브랜드 개발을 위한 인식 조사</li><li>교육·강의 만족도 조사</li><li>축제·관광지 방문객 조사</li><li>공공서비스 이용자 조사</li></ul></div>
+<div><h3>이 점은 감안해 주세요</h3><ul class="m">
+<li>현장에서 만난 분들의 답입니다. 전체 시민이나 관광객의 의견으로 넓혀 말하려면 표본을 따로 설계해야 합니다.</li>
+<li>문항과 분석 방향은 조사 목적에 맞춰 연구소가 함께 설계합니다.</li>
+<li>시스템 개발과 보고서 정리에 ChatGPT를 활용했습니다. 최종 확인과 판단은 연구자가 합니다.</li></ul></div></div>
+</div></section>
+
+<section class="band end"><div class="in"><h2>어떤 답을 듣고 싶으신가요?</h2>
+<p>현장의 목소리가 필요한 기관·단체라면 조사 주제와 시기를 알려 주세요. 이 시스템이 맞는지부터 함께 살펴보겠습니다.</p>
+<a class="btn" href="https://jejuailab.com/#consult">조사 상담하기</a></div></section>
+<footer><div class="in">사단법인 AI융합연구소 · <a href="https://jejuailab.com/">jejuailab.com</a></div></footer>
+<script>
+// 체험용 예시 문항 (실제 조사 문항이 아닙니다)
+var SCALE=['매우 좋았다','좋았다','보통이었다','아쉬웠다','매우 아쉬웠다'];
+var T={
+ '축제':{q:'오늘 축제는 전반적으로 어떠셨나요?',
+  good:['볼거리가 다양해서','먹거리가 좋아서','안내가 친절해서','오가기 편해서'],
+  mid:['볼거리','먹거리','안내','교통과 주차'],
+  bad:['볼거리가 부족해서','먹거리가 기대에 못 미쳐서','안내가 부족해서','오가기 불편해서']},
+ '교육':{q:'오늘 교육은 전반적으로 어떠셨나요?',
+  good:['내용이 쉬워서','바로 써먹을 수 있어서','실습이 충분해서','진행이 매끄러워서'],
+  mid:['내용 수준','활용도','실습 시간','진행 방식'],
+  bad:['내용이 어려워서','쓸 곳이 떠오르지 않아서','실습이 부족해서','진행이 산만해서']},
+ '공공서비스':{q:'오늘 이용하신 서비스는 전반적으로 어떠셨나요?',
+  good:['처리가 빨라서','설명이 쉬워서','직원이 친절해서','절차가 간단해서'],
+  mid:['처리 속도','설명','직원 응대','절차'],
+  bad:['오래 기다려서','설명이 어려워서','응대가 아쉬워서','절차가 복잡해서']}
+};
+var ASK={good:'어떤 점이 좋으셨나요?',mid:'어떤 점이 기억에 남으셨나요?',bad:'어떤 점이 아쉬우셨나요?'};
+var $=function(i){return document.getElementById(i)},topic='축제';
+function btn(box,label,fn){var b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed','false');b.onclick=function(){fn(b)};box.appendChild(b);return b}
+function only(box,b){[].forEach.call(box.children,function(x){x.setAttribute('aria-pressed',x===b)})}
+function start(){
+ $('q1').textContent=T[topic].q;$('o1').innerHTML='';$('follow').hidden=true;
+ SCALE.forEach(function(s,i){btn($('o1'),s,function(b){only($('o1'),b);follow(i<2?'good':i===2?'mid':'bad')})});
+}
+function follow(k){
+ $('q2').textContent=ASK[k]+' (2개까지)';$('o2').innerHTML='';$('follow').hidden=false;
+ T[topic][k].forEach(function(s){btn($('o2'),s,function(b){
+  var on=b.getAttribute('aria-pressed')==='true';
+  if(!on&&$('o2').querySelectorAll('[aria-pressed=true]').length>=2)return;
+  b.setAttribute('aria-pressed',!on)})});
+}
+Object.keys(T).forEach(function(k){var b=btn($('topic'),k,function(b){topic=k;only($('topic'),b);start()});if(k===topic)b.setAttribute('aria-pressed','true')});
+start();
+</script>
+</body></html>
