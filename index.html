@@ -1643,6 +1643,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  </div>
  <div class="svc-grid">
  <div class="svc-card tool-card">
+ <div class="svc-icon">🍊</div>
+ <h3>제주 AI 추천 현황판</h3>
+ <p>ChatGPT 등 생성형 AI 5개에 5개 언어로 물었습니다. AI가 제주를 언제 추천하고 언제 빼놓는지, 어디를 보고 답하는지 한눈에 보여 드려요. 분기마다 다시 조사할 계획입니다.</p>
+ <div class="svc-tags">
+ <span class="stag">공공·관광업계</span>
+ <span class="stag">제주 관광</span>
+ <span class="stag">조사 결과</span>
+ </div>
+ <a class="tool-link" href="tools/jeju-ai.html" target="_blank" rel="noopener">결과 보기 →</a>
+ </div>
+ <div class="svc-card tool-card">
  <div class="svc-icon">🧭</div>
  <h3>AI활용 체크업</h3>
  <p>'생각하는 나'와 '행동하는 나'를 나란히 비춰 보는 진단입니다. 질문에 답하고 AI와 짧은 일 3가지를 직접 해 보면, 나의 AI 활용 스타일과 다음에 해 볼 한 가지를 알려 드려요. 10분 안팎, 이름은 묻지 않아요.</p>
@@ -2155,6 +2166,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <div class="fgrp fcol2"><label for="consultMessage" id="consultMessageLabel">자문 내용 *</label><textarea id="consultMessage" name="message" placeholder="자문 요청 내용을 간략히 기재해 주세요..." required></textarea></div>
  </div>
  <input type="hidden" id="consultSource" name="source_page" value="https://jejuailab.com/#consult" />
+ <div class="consent-group">
+ <label class="consent-row">
+ <input type="checkbox" id="consultPrivacyAgree" required />
+ <span><strong>[필수]</strong> 개인정보 수집·이용에 동의합니다. (수집 항목: 기관/기업명, 담당자명, 연락처, 이메일, 신청 내용 · 수집 목적: 자문·강의·진단 신청 접수와 결과 안내 · 보유 기간: 신청 처리 완료 또는 삭제 요청 시까지)</span>
+ </label>
+ </div>
  <button id="consultSubmitBtn" class="fsub" type="submit">자문 신청하기</button>
  <p id="consultStatus" class="consult-status">필수 항목을 입력한 뒤 자문 신청하기 버튼을 눌러 주세요.</p>
  </form>
@@ -2633,6 +2650,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       showPage(hashMap[hash]);
     }
     // #request(AI 해결 요청)는 함수가 모두 정의된 뒤에 엽니다
+    // #consult(자문의뢰)는 가입 탭이 아니라 자문의뢰 탭을 바로 엽니다
+    if (hash === '#consult') {
+      window.addEventListener('DOMContentLoaded', function () {
+        var btn = document.querySelector('.join-tab[onclick*="\'consult\'"]');
+        if (btn) switchJoinTab('consult', btn);
+      });
+    }
     if (hash === '#request') {
       window.addEventListener('DOMContentLoaded', function () { openAIRequest(); });
     }
